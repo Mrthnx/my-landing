@@ -1,87 +1,185 @@
 ---
-import { basics } from "@cv"
+import { basics, work, education } from "@cv"
 import Analytics from '@vercel/analytics/astro'
 
 interface Props {
   title: string
 }
 
-const { title } = Astro.props
-const { image, summary, url } = basics
+const { title: pageTitle } = Astro.props
+const { image, url, name, label, email, location, profiles } = basics
+const { city, region } = location
+
+const siteUrl = (url ?? 'https://marthinlachira.com').replace(/\/$/, '')
+const fullTitle = pageTitle
+const role = label ?? 'Senior Backend Developer'
+const description = `${name} — ${role}. Diseño y escalo backends críticos con Node.js, Go, Kafka y AWS para fintech, pagos y plataformas transaccionales. Disponible para consultoría y proyectos.`
+const ogImage = `${siteUrl}/og-image.png`
+
+const linkedin = profiles.find(p => p.network === 'LinkedIn')?.url
+const github = profiles.find(p => p.network === 'GitHub')?.url
+
+const currentJob = work?.[0]
+const school = education?.[0]
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': `${siteUrl}/#person`,
+      name,
+      jobTitle: role,
+      url: siteUrl,
+      image: `${siteUrl}${image}`,
+      email: `mailto:${email}`,
+      description,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: city,
+        addressRegion: region,
+        addressCountry: 'PE',
+      },
+      sameAs: [linkedin, github].filter(Boolean),
+      knowsAbout: [
+        'Node.js', 'TypeScript', 'Go', 'Apache Kafka', 'AWS',
+        'Microservices', 'Event-Driven Architecture', 'PostgreSQL', 'MongoDB',
+      ],
+      ...(currentJob ? { worksFor: { '@type': 'Organization', name: currentJob.name, ...(currentJob.url ? { url: currentJob.url } : {}) } } : {}),
+      ...(school ? { alumniOf: { '@type': 'EducationalOrganization', name: school.institution, ...(school.url ? { url: school.url } : {}) } } : {}),
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      url: siteUrl,
+      name,
+      inLanguage: 'es',
+      publisher: { '@id': `${siteUrl}/#person` },
+    },
+  ],
+}
 ---
 
 <!doctype html>
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <title>{title}</title>
-    <meta name="description" content={summary} />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0b0f" />
+
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={name} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="canonical" href={siteUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" as="image" href={image} />
 
-    <meta property="og:url" content={url} />
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={summary} />
-    <meta property="og:image" content="" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:site_name" content={name} />
+    <meta property="og:url" content={siteUrl} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${name} — ${role}`} />
 
+    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta property="twitter:domain" content={url.split("//")[1] ?? ''} />
-    <meta property="twitter:url" content={url} />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={summary} />
-    <meta name="twitter:image" content="" />
-    
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    <!-- Structured data -->
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+
     <Analytics />
   </head>
   <body>
     <slot />
+    <script>
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (!prefersReduced && 'IntersectionObserver' in window) {
+        const sections = Array.from(
+          document.querySelectorAll<HTMLElement>('main > section')
+        ).filter((_, i) => i > 0)
+
+        sections.forEach((el) => el.classList.add('reveal'))
+
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible')
+                io.unobserve(entry.target)
+              }
+            })
+          },
+          { threshold: 0.08, rootMargin: '0px 0px -8% 0px' }
+        )
+
+        sections.forEach((el) => io.observe(el))
+      }
+    </script>
   </body>
 </html>
 
 <style is:global>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300..800;1,14..32,300..500&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:ital,opsz,wght@0,14..32,300..800;1,14..32,300..500&display=swap');
 
   /* ─── Design tokens ──────────────────────────────────────── */
   :root {
-    /* Backgrounds */
-    --bg:           #faf8f3;
-    --surface:      #ffffff;
-    --surface-hov:  #f5f5f5;
+    /* Backgrounds — editorial cream */
+    --bg:           #F3E7D3;
+    --bg-2:         #EFE0C8;
+    --surface:      #FAF2E4;
+    --surface-2:    #FCF7EE;
+    --surface-hov:  #F1E3CC;
 
     /* Borders */
-    --border:       #e0e0e0;
-    --border-hov:   #cccccc;
+    --border:       rgba(89, 9, 7, 0.16);
+    --border-hov:   rgba(89, 9, 7, 0.30);
 
     /* Text */
-    --text-1: #1a1a1a;
-    --text-2: #404040;
-    --text-3: #5a5a5a;
+    --text-1: #590907;
+    --text-2: #6b3a2c;
+    --text-3: #8a7561;
 
-    /* Accent — orange warm + blue professional */
-    --accent:        #ff6b35;
-    --accent-2:      #0052cc;
-    --accent-muted:  rgba(255, 107, 53, 0.08);
-    --accent-border: rgba(255, 107, 53, 0.2);
+    /* Accent — maroon + sage */
+    --accent:        #590907;
+    --accent-hover:  #7a1a12;
+    --accent-2:      #6f715f;
+    --accent-muted:  rgba(89, 9, 7, 0.07);
+    --accent-border: rgba(89, 9, 7, 0.22);
+    --sage:          #A5A79B;
 
     /* Status */
-    --green:        #22c55e;
-    --green-muted:  rgba(34, 197, 94, 0.1);
-    --green-border: rgba(34, 197, 94, 0.2);
+    --green:        #3f7d52;
+    --green-muted:  rgba(63, 125, 82, 0.12);
+    --green-border: rgba(63, 125, 82, 0.30);
 
-    /* Radius scale */
-    --r-xs: 6px;
-    --r-sm: 9px;
-    --r-md: 13px;
-    --r-lg: 18px;
-    --r-xl: 24px;
+    /* Radius scale (editorial: minimal) */
+    --r-xs: 4px;
+    --r-sm: 6px;
+    --r-md: 10px;
+    --r-lg: 14px;
+    --r-xl: 20px;
     --r-full: 9999px;
 
     /* Transitions */
     --ease: cubic-bezier(0.4, 0, 0.2, 1);
     --t-fast: 0.2s;
     --t-base: 0.3s;
+
+    /* Elevation */
+    --shadow-sm: 0 1px 2px rgba(89, 9, 7, 0.08);
+    --shadow-md: 0 18px 44px rgba(89, 9, 7, 0.12);
+
+    /* Fonts */
+    --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
   }
 
   /* ─── Reset ──────────────────────────────────────────────── */
@@ -96,11 +194,16 @@ const { image, summary, url } = basics
     transition: color var(--t-fast) var(--ease);
   }
 
+  /* ─── Selection & scrollbar ──────────────────────────────── */
+  ::selection { background: rgba(89, 9, 7, 0.16); color: #590907; }
+
+  * { scrollbar-color: rgba(89, 9, 7, 0.25) transparent; scrollbar-width: thin; }
+
   /* ─── Base ───────────────────────────────────────────────── */
   html {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     background: var(--bg);
-    background-attachment: fixed;
+    color-scheme: light;
     letter-spacing: -0.02rem;
     scroll-behavior: smooth;
   }
@@ -108,9 +211,31 @@ const { image, summary, url } = basics
   body {
     margin: 0;
     padding: 0;
+    min-height: 100vh;
     color: var(--text-1);
     overflow-x: hidden;
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(62rem 62rem at 12% -16%, rgba(255, 255, 255, 0.6), transparent 60%),
+      radial-gradient(50rem 50rem at 106% -10%, rgba(165, 167, 155, 0.18), transparent 55%);
+    background-attachment: fixed;
   }
+
+  /* Paper grain texture (editorial) */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 160px 160px;
+  }
+
+  /* Section auto-numbering (editorial) */
+  main { counter-reset: sec; }
+  main > section:not(:first-child) { counter-increment: sec; }
 
   /* ─── Typography ─────────────────────────────────────────── */
   h1, h2, h3, h4 {
@@ -120,18 +245,20 @@ const { image, summary, url } = basics
   }
 
   h1 {
-    font-size: clamp(2.4rem, 5vw, 3.8rem);
-    font-weight: 800;
-    letter-spacing: -0.04em;
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
     color: var(--text-1);
   }
 
   /* h2 SIN decoración global — la maneja Section.astro de forma scoped */
   h2 {
-    font-size: clamp(1.4rem, 3vw, 1.9rem);
-    font-weight: 700;
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    font-weight: 600;
     color: var(--text-1);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.015em;
   }
 
   h3 {
@@ -156,6 +283,16 @@ const { image, summary, url } = basics
 
   strong { color: var(--text-1); }
 
+  /* ─── Reduced motion ─────────────────────────────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
   /* ─── Print ──────────────────────────────────────────────── */
   .print { display: none !important; }
 
@@ -164,5 +301,38 @@ const { image, summary, url } = basics
     .print    { display: block !important; }
     astro-dev-toolbar { display: none !important; }
     article { break-inside: avoid; }
+  }
+
+  /* ─── Motion ─────────────────────────────────────────────── */
+  @keyframes riseIn {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+    .reveal.is-visible :is(.service-card, .principle-card, .stat-card, .project-card) {
+      animation: riseIn 0.5s var(--ease) both;
+    }
+    .reveal.is-visible :is(.service-card, .principle-card, .stat-card, .project-card):nth-child(2) { animation-delay: 0.05s; }
+    .reveal.is-visible :is(.service-card, .principle-card, .stat-card, .project-card):nth-child(3) { animation-delay: 0.10s; }
+    .reveal.is-visible :is(.service-card, .principle-card, .stat-card, .project-card):nth-child(4) { animation-delay: 0.15s; }
+    .reveal.is-visible :is(.service-card, .principle-card, .stat-card, .project-card):nth-child(5) { animation-delay: 0.20s; }
+    .reveal.is-visible :is(.service-card, .principle-card, .stat-card, .project-card):nth-child(6) { animation-delay: 0.25s; }
+    .reveal.is-visible :is(.service-card, .principle-card, .stat-card, .project-card):nth-child(7) { animation-delay: 0.30s; }
+    .reveal.is-visible :is(.service-card, .principle-card, .stat-card, .project-card):nth-child(8) { animation-delay: 0.35s; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1 !important; transform: none !important; }
   }
 </style>

@@ -1,8 +1,9 @@
 ---
-import { User, Briefcase, Code2, FolderOpen, Brain, GraduationCap, Menu, X } from 'lucide-astro'
+import { User, Briefcase, Code2, FolderOpen, Brain, GraduationCap, Menu, X, Handshake } from 'lucide-astro'
 
 const NAV_ITEMS = [
   { label: 'Sobre mí',    href: '#about',      Icon: User },
+  { label: 'Servicios',   href: '#services',   Icon: Handshake },
   { label: 'Experiencia', href: '#experience', Icon: Briefcase },
   { label: 'Habilidades', href: '#skills',     Icon: Code2 },
   { label: 'Proyectos',   href: '#projects',   Icon: FolderOpen },
@@ -149,10 +150,10 @@ const NAV_ITEMS = [
     display: flex;
     align-items: center;
     gap: 0.25rem;
-    background: rgba(255, 255, 255, 0.85);
+    background: rgba(89, 9, 7, 0.90);
     backdrop-filter: blur(20px) saturate(160%);
     -webkit-backdrop-filter: blur(20px) saturate(160%);
-    border: 1px solid var(--border);
+    border: 1px solid rgba(243, 231, 211, 0.18);
     border-radius: var(--r-full);
     padding: 0.35rem 0.5rem;
     transition:
@@ -162,9 +163,9 @@ const NAV_ITEMS = [
   }
 
   .navbar.scrolled {
-    background: rgba(255, 255, 255, 0.96);
-    border-color: var(--border-hov);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    background: rgba(89, 9, 7, 0.97);
+    border-color: rgba(243, 231, 211, 0.30);
+    box-shadow: 0 12px 34px rgba(0, 0, 0, 0.30);
   }
 
   /* ── Logo ───────────────────────────────────────────────── */
@@ -179,13 +180,13 @@ const NAV_ITEMS = [
     transition: background var(--t-fast) var(--ease);
   }
 
-  .nav-logo:hover { background: var(--accent-muted); }
+  .nav-logo:hover { background: rgba(243, 231, 211, 0.10); }
 
   .logo-initials {
     font-size: 0.9rem;
     font-weight: 800;
     letter-spacing: -0.04em;
-    color: var(--accent);
+    color: #F3E7D3;
   }
 
   .logo-dot {
@@ -207,7 +208,7 @@ const NAV_ITEMS = [
   .nav-divider {
     width: 1px;
     height: 18px;
-    background: var(--border);
+    background: rgba(243, 231, 211, 0.18);
     flex-shrink: 0;
     margin: 0 0.1rem;
   }
@@ -230,7 +231,7 @@ const NAV_ITEMS = [
     border-radius: var(--r-full);
     font-size: 0.78rem;
     font-weight: 500;
-    color: var(--text-2);
+    color: rgba(243, 231, 211, 0.72);
     text-decoration: none;
     white-space: nowrap;
     transition:
@@ -244,20 +245,20 @@ const NAV_ITEMS = [
   }
 
   .nav-link:hover {
-    color: var(--text-1);
-    background: var(--surface-hov);
+    color: #FCF7EE;
+    background: rgba(243, 231, 211, 0.10);
   }
 
   .nav-link:hover :global(svg) { opacity: 1; }
 
   .nav-link.active {
-    color: var(--accent);
-    background: var(--accent-muted);
+    color: #FCF7EE;
+    background: rgba(243, 231, 211, 0.16);
   }
 
   .nav-link.active :global(svg) {
     opacity: 1;
-    color: var(--accent);
+    color: #F3E7D3;
   }
 
   /* ── Mobile toggle ──────────────────────────────────────── */
@@ -270,13 +271,13 @@ const NAV_ITEMS = [
     background: transparent;
     border: none;
     border-radius: var(--r-full);
-    color: var(--text-2);
+    color: rgba(243, 231, 211, 0.78);
     cursor: pointer;
     transition: color var(--t-fast), background var(--t-fast);
     flex-shrink: 0;
   }
 
-  .nav-toggle:hover { color: var(--text-1); background: var(--surface-hov); }
+  .nav-toggle:hover { color: #FCF7EE; background: rgba(243, 231, 211, 0.10); }
 
   .hidden { display: none !important; }
 
@@ -288,7 +289,7 @@ const NAV_ITEMS = [
     right: 0;
     bottom: 0;
     z-index: 199;
-    background: rgba(255, 255, 255, 0.97);
+    background: rgba(89, 9, 7, 0.97);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     display: flex;
@@ -321,7 +322,7 @@ const NAV_ITEMS = [
     border-radius: var(--r-lg);
     font-size: 1.05rem;
     font-weight: 500;
-    color: var(--text-2);
+    color: rgba(243, 231, 211, 0.75);
     text-decoration: none;
     border: 1px solid transparent;
     transition: all var(--t-fast) var(--ease);
@@ -331,34 +332,34 @@ const NAV_ITEMS = [
     width: 36px;
     height: 36px;
     border-radius: var(--r-sm);
-    background: var(--surface);
-    border: 1px solid var(--border);
+    background: rgba(243, 231, 211, 0.08);
+    border: 1px solid rgba(243, 231, 211, 0.16);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--text-3);
+    color: rgba(243, 231, 211, 0.65);
     flex-shrink: 0;
     transition: all var(--t-fast) var(--ease);
   }
 
   .drawer-link:hover,
   .drawer-link.active {
-    color: var(--text-1);
-    background: var(--surface-hov);
-    border-color: var(--border-hov);
+    color: #FCF7EE;
+    background: rgba(243, 231, 211, 0.10);
+    border-color: rgba(243, 231, 211, 0.24);
   }
 
   .drawer-link:hover .drawer-icon,
   .drawer-link.active .drawer-icon {
-    background: var(--accent-muted);
-    border-color: var(--accent-border);
-    color: var(--accent);
+    background: rgba(243, 231, 211, 0.16);
+    border-color: rgba(243, 231, 211, 0.30);
+    color: #F3E7D3;
   }
 
-  .drawer-link.active { color: var(--accent); }
+  .drawer-link.active { color: #F3E7D3; }
 
   /* ── Responsive breakpoint ──────────────────────────────── */
-  @media (max-width: 700px) {
+  @media (max-width: 900px) {
     .nav-links  { display: none; }
     .nav-divider { display: none; }
     .nav-toggle { display: flex; }

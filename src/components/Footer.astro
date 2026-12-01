@@ -3,9 +3,13 @@ import { basics } from "@cv"
 import { Mail, Phone, MapPin, Heart } from 'lucide-astro'
 import LinkedIn from "@/icons/LinkedIn.astro"
 import GitHub from "@/icons/GitHub.astro"
+import WhatsApp from "@/icons/WhatsApp.astro"
 
 const { name, email, phone, location, profiles } = basics
 const { city, region } = location
+
+const waNumber = phone.replace(/[^0-9]/g, '')
+const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent('Hola Marthin, vi tu landing y quiero conversar sobre un proyecto.')}`
 
 const githubProfile = profiles.find(p => p.network === 'GitHub')
 const linkedinProfile = profiles.find(p => p.network === 'LinkedIn')
@@ -77,6 +81,16 @@ const year = new Date().getFullYear()
               <span>GitHub</span>
             </a>
           )}
+          <a
+            href={waHref}
+            class="social-link"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="WhatsApp"
+          >
+            <WhatsApp />
+            <span>WhatsApp</span>
+          </a>
         </div>
       </div>
     </div>
@@ -96,7 +110,7 @@ const year = new Date().getFullYear()
   .footer {
     margin-top: 4rem;
     border-top: 1px solid var(--border);
-    background: var(--surface);
+    background: var(--bg-2);
   }
 
   .footer-inner {
@@ -136,10 +150,10 @@ const year = new Date().getFullYear()
     display: inline-block;
     width: 6px;
     height: 6px;
-    background: #22c55e;
+    background: var(--green);
     border-radius: 50%;
     margin-bottom: 10px;
-    -webkit-text-fill-color: #22c55e;
+    -webkit-text-fill-color: var(--green);
     animation: pulse 2s infinite;
   }
 

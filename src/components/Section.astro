@@ -15,7 +15,7 @@ const { title, id } = Astro.props
   section {
     max-width: 900px;
     margin: 0 auto;
-    padding: 2.5rem 0;
+    padding: 3.4rem 0;
     position: relative;
     scroll-margin-top: 90px;
   }
@@ -26,29 +26,32 @@ const { title, id } = Astro.props
 
   /* ── Section header ──────────────────────────────────────── */
   .section-header {
-    margin-bottom: 1.75rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
   }
 
   h2 {
     display: inline-flex;
-    align-items: center;
-    gap: 0.75rem;
-    font-size: clamp(1.35rem, 2.5vw, 1.75rem);
-    font-weight: 700;
+    align-items: baseline;
+    gap: 0.85rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    font-weight: 600;
     color: var(--text-1);
-    letter-spacing: -0.025em;
-    line-height: 1.2;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
     margin: 0;
   }
 
-  /* Barra vertical izquierda — reemplaza el underline anterior */
+  /* Número de sección (01, 02, …) */
   h2::before {
-    content: '';
-    display: block;
-    width: 3px;
-    height: 1.1em;
-    border-radius: 3px;
-    background: linear-gradient(to bottom, var(--accent), var(--accent-2));
+    content: counter(sec, decimal-leading-zero);
+    font-family: var(--font-display);
+    font-size: 0.72em;
+    font-weight: 500;
+    color: var(--accent-2);
+    letter-spacing: 0.02em;
     flex-shrink: 0;
   }
 
