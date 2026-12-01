@@ -1,0 +1,299 @@
+---
+import Section from "../Section.astro"
+import { Boxes, Server, CreditCard, Cloud, LayoutTemplate, Globe, Mail, ArrowRight } from 'lucide-astro'
+import WhatsApp from "@/icons/WhatsApp.astro"
+import { basics } from "@cv"
+
+const { email, name, phone } = basics
+const mailto = `mailto:${email}?subject=${encodeURIComponent('Proyecto / consultoría — Hablemos')}`
+const waNumber = phone.replace(/[^0-9]/g, '')
+const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent('Hola Marthin, vi tu landing y quiero conversar sobre un proyecto.')}`
+
+const SERVICES = [
+  {
+    Icon: Boxes,
+    title: 'Arquitectura & microservicios',
+    description:
+      'Diseño sistemas desacoplados y escalables: límites de dominio claros, contratos entre servicios y patrones event-driven listos para crecer sin fricción.',
+    tags: ['Microservicios', 'Event-Driven', 'DDD', 'Kafka'],
+  },
+  {
+    Icon: Server,
+    title: 'APIs & backends de alto rendimiento',
+    description:
+      'Construyo APIs REST y GraphQL robustas con Node.js, TypeScript y Go, optimizadas para baja latencia y alto tráfico transaccional.',
+    tags: ['Node.js', 'TypeScript', 'Go', 'NestJS'],
+  },
+  {
+    Icon: CreditCard,
+    title: 'Integraciones & pagos',
+    description:
+      'Integro pasarelas y servicios financieros (Culqi, Yape, facturación electrónica) con manejo seguro de transacciones, reintentos e idempotencia.',
+    tags: ['Fintech', 'Pagos', 'Facturación', 'Idempotencia'],
+  },
+  {
+    Icon: Cloud,
+    title: 'Cloud & DevOps en AWS',
+    description:
+      'Despliego y opero en AWS con Lambda, EC2, S3, SQS/SNS, Docker y CI/CD. Monitoreo, observabilidad y resolución de incidentes en producción.',
+    tags: ['AWS', 'Docker', 'CI/CD', 'Observabilidad'],
+  },
+  {
+    Icon: LayoutTemplate,
+    title: 'Landing pages & sitios web',
+    description:
+      'Diseño y desarrollo landing pages de alta conversión y sitios web corporativos: rápidos, responsive y optimizados para SEO y para convertir visitas en clientes.',
+    tags: ['Landing pages', 'Sitios web', 'SEO', 'Responsive'],
+  },
+  {
+    Icon: Globe,
+    title: 'Aplicaciones web a medida',
+    description:
+      'Construyo aplicaciones web a medida —paneles, dashboards y SaaS— con Angular, Astro y Node.js, cuidando la experiencia de usuario de punta a punta.',
+    tags: ['Web a medida', 'Angular', 'Astro', 'Dashboards'],
+  },
+]
+---
+
+<Section title="Servicios" id="services">
+  <p class="section-intro">
+    Trabajo con equipos y empresas que necesitan <strong>backend serio</strong> y
+    <strong>web a medida</strong>: sistemas críticos, integraciones complejas, landing pages y
+    arquitecturas que aguantan producción. Esto es lo que puedo resolver por vos.
+  </p>
+
+  <div class="services-grid">
+    {SERVICES.map(({ Icon, title, description, tags }) => (
+      <article class="service-card">
+        <div class="service-icon">
+          <Icon size={22} />
+        </div>
+        <h3 class="service-title">{title}</h3>
+        <p class="service-desc">{description}</p>
+        <div class="service-tags">
+          {tags.map(tag => <span class="tag">{tag}</span>)}
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <div class="services-cta">
+    <div class="cta-text">
+      <h3>¿Tenés un proyecto en mente?</h3>
+      <p>
+        Contame qué necesitás y armamos un plan. Disponible para consultoría, desarrollo a
+        medida y refuerzo de equipos.
+      </p>
+    </div>
+    <div class="cta-actions">
+      <a class="cta-btn wa" href={waHref} target="_blank" rel="noopener noreferrer" title="Escribime por WhatsApp">
+        <WhatsApp size={18} />
+        <span>WhatsApp</span>
+        <ArrowRight size={16} class="cta-arrow" />
+      </a>
+      <a class="cta-btn ghost" href={mailto} title={`Escribir a ${name}`}>
+        <Mail size={18} />
+        <span>Email</span>
+      </a>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .section-intro {
+    font-size: 1rem;
+    line-height: 1.75;
+    color: var(--text-2);
+    margin-bottom: 2.25rem;
+    max-width: 680px;
+  }
+
+  .section-intro strong {
+    color: var(--text-1);
+    font-weight: 600;
+  }
+
+  /* ── Grid ───────────────────────────────────────────────── */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  .service-card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--r-lg);
+    padding: 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    transition: all var(--t-base) var(--ease);
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    opacity: 0;
+    transition: opacity var(--t-base) var(--ease);
+  }
+
+  .service-card:hover {
+    border-color: var(--border-hov);
+    background: var(--surface-hov);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .service-card:hover::before { opacity: 1; }
+
+  .service-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: var(--r-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    background: var(--accent-muted);
+    border: 1px solid var(--accent-border);
+    flex-shrink: 0;
+  }
+
+  .service-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-1);
+    margin: 0;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+  }
+
+  .service-desc {
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: var(--text-2);
+    margin: 0;
+    flex: 1;
+  }
+
+  .service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-top: auto;
+  }
+
+  .tag {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--accent-2);
+    background: rgba(165, 167, 155, 0.20);
+    border: 1px solid rgba(165, 167, 155, 0.45);
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+  }
+
+  /* ── CTA band ───────────────────────────────────────────── */
+  .services-cta {
+    margin-top: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: 1.75rem 2rem;
+    border-radius: var(--r-lg);
+    background:
+      linear-gradient(135deg, rgba(165, 167, 155, 0.22), rgba(89, 9, 7, 0.05));
+    border: 1px solid var(--accent-border);
+    flex-wrap: wrap;
+  }
+
+  .cta-text h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-1);
+    margin: 0 0 0.35rem 0;
+  }
+
+  .cta-text p {
+    font-size: 0.9rem;
+    color: var(--text-2);
+    margin: 0;
+    max-width: 460px;
+    line-height: 1.6;
+  }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    padding: 0.85rem 1.6rem;
+    border-radius: var(--r-md);
+    background: var(--accent);
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.92rem;
+    box-shadow: 0 10px 30px rgba(89, 9, 7, 0.20);
+    transition: all 0.28s var(--ease);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .cta-btn:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 14px 38px rgba(89, 9, 7, 0.30);
+  }
+
+  .cta-btn:hover .cta-arrow { transform: translateX(3px); }
+  .cta-arrow { transition: transform 0.28s var(--ease); }
+
+  .cta-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+
+  .cta-btn.wa {
+    background: var(--accent);
+    color: #F6ECD8;
+    box-shadow: 0 10px 24px rgba(89, 9, 7, 0.18);
+  }
+
+  .cta-btn.wa:hover {
+    background: var(--accent-hover);
+    box-shadow: 0 14px 34px rgba(89, 9, 7, 0.28);
+  }
+
+  .cta-btn.ghost {
+    background: transparent;
+    border: 1px solid var(--border-hov);
+    color: var(--text-1);
+    box-shadow: none;
+  }
+
+  .cta-btn.ghost:hover {
+    background: var(--surface-2);
+    border-color: var(--accent-border);
+    color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: none;
+  }
+
+  /* ── Responsive ─────────────────────────────────────────── */
+  @media (max-width: 720px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .services-cta { flex-direction: column; align-items: flex-start; gap: 1.25rem; padding: 1.5rem; }
+    .cta-btn { width: 100%; justify-content: center; }
+  }
+</style>
