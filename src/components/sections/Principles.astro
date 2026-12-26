@@ -1,0 +1,70 @@
+---
+import { BookOpen, Layers, Zap, ShieldCheck } from 'lucide-astro'
+import { skills } from "@cv"
+
+const PRINCIPLES = [
+  { Icon: BookOpen, title: 'Código limpio', text: 'Código ordenado y fácil de leer, para que cualquier desarrollador pueda continuarlo mañana.' },
+  { Icon: Layers, title: 'Pensado para crecer', text: 'Diseño por partes independientes: si tu negocio crece o cambia, el sistema evoluciona sin rehacerse.' },
+  { Icon: Zap, title: 'Rápido bajo presión', text: 'Respuestas en milisegundos aunque haya muchos usuarios a la vez.' },
+  { Icon: ShieldCheck, title: 'Confiable en producción', text: 'Pruebas automáticas y monitoreo constante para detectar y resolver incidentes rápido.' },
+]
+
+const STACK = skills.map((s: { name: string }) => s.name).slice(0, 20)
+---
+
+<section class="sec sec--white" id="principles">
+  <div class="container">
+    <header class="sec-head">
+      <div>
+        <p class="eyebrow">06 / Lo que puedes esperar</p>
+        <h2 class="sec-title">Qué puedes esperar al trabajar conmigo</h2>
+      </div>
+      <p class="sec-lead">Cuatro principios que aplico en cada proyecto, sea un sistema crítico o una landing page.</p>
+    </header>
+
+    <div class="grid">
+      {PRINCIPLES.map(({ Icon, title, text }, i) => (
+        <article class="card">
+          <div class="card-top">
+            <Icon size={26} aria-hidden="true" />
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+          </div>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="stack">
+      <p class="stack-label">Stack principal</p>
+      <ul class="stack-list">
+        {STACK.map((name: string) => <li class="tag stack-tag">{name}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    min-height: 230px;
+    padding: 1.75rem;
+    border-radius: 1.25rem;
+    background: var(--bg);
+  }
+  .card-top { display: flex; align-items: center; justify-content: space-between; color: var(--acc); }
+  .num { font-family: var(--font-mono); font-size: 0.8125rem; color: #9AA1AC; }
+  h3 { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; margin-top: 0.5rem; }
+  p { font-size: 0.9375rem; line-height: 1.55; }
+
+  .stack { margin-top: 3rem; }
+  .stack-label { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem; }
+  .stack-list { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .stack-tag { padding: 0.5rem 0.9rem; font-size: 0.8125rem; }
+
+  @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } .card { min-height: 0; } }
+</style>

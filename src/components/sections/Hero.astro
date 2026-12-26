@@ -1,623 +1,192 @@
 ---
 import { basics } from "@cv"
-import Section from "@/components/Section.astro"
-import Mail from "@/icons/Mail.astro"
-import Phone from "@/icons/Phone.astro"
-import LinkedIn from "@/icons/LinkedIn.astro"
-import GitHub from "@/icons/GitHub.astro"
-import WhatsApp from "@/icons/WhatsApp.astro"
-import { Download, ArrowRight } from 'lucide-astro'
-import type { SocialIcon } from "@/types"
+import { MessageCircle, Rocket, Wrench, CreditCard, LayoutTemplate } from 'lucide-astro'
 
-const { name, label, image, profiles, phone, email } = basics
-
-const SOCIAL_ICONS: SocialIcon = {
-  GitHub,
-  LinkedIn,
-}
-
-const linkedInfo = profiles.find(({ network }) => network === "LinkedIn")
-const linkedUrl = linkedInfo?.url
-
-const printInfo = [email, phone, linkedUrl].filter(Boolean).join(" • ")
-
-const mailto = `mailto:${email}?subject=${encodeURIComponent('Proyecto / consultoría — Hablemos')}`
+const { image, phone } = basics
 const waNumber = phone.replace(/[^0-9]/g, '')
 const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent('Hola Marthin, vi tu landing y quiero conversar sobre un proyecto.')}`
 
-const TRUST = [
+const STATS = [
   { value: '7+', label: 'años de experiencia' },
-  { value: '5', label: 'países con impacto' },
-  { value: 'Fintech', label: 'pagos y banca' },
+  { value: '5', label: 'países con facturación electrónica' },
+  { value: '2', label: 'productos propios en producción' },
 ]
 
-const MARQUEE = [
-  'Rappi', 'Culqi', 'METRICA', 'Multiplica', 'Clínica Carita Feliz', 'PDM Monitor',
-  'Node.js', 'Go', 'Apache Kafka', 'AWS', 'NestJS', 'PostgreSQL',
+const HIRE = [
+  { Icon: Rocket, text: 'Lanzar un producto o plataforma desde cero' },
+  { Icon: Wrench, text: 'Arreglar o escalar un sistema que ya tienes' },
+  { Icon: CreditCard, text: 'Conectar pagos, cobros y facturación electrónica' },
+  { Icon: LayoutTemplate, text: 'Crear tu landing page o web a medida' },
 ]
 ---
 
-<Section>
-  <div class="hero-container">
-    <div class="hero-content">
-      <div class="hero-badge">
-        <span class="status-dot"></span>
-        <span class="status-text">Disponible para nuevos proyectos</span>
+<section class="hero" id="top">
+  <div class="glow" aria-hidden="true"></div>
+  <div class="ring ring--1" aria-hidden="true"></div>
+  <div class="ring ring--2" aria-hidden="true"></div>
+
+  <div class="container hero-inner">
+    <div class="intro">
+      <img class="avatar" src={image} alt="Marthin Lachira" width="40" height="40" />
+      <div class="intro-text">
+        <span class="intro-name">Marthin Lachira · Senior Backend Developer</span>
+        <span class="intro-status"><span class="dot" aria-hidden="true"></span>Disponible para nuevos proyectos</span>
       </div>
+    </div>
 
-      <h1 class="hero-title">{name}</h1>
+    <h1>Hago que el software de tu negocio funcione y crezca.</h1>
 
-      <p class="hero-role">{label}</p>
+    <p class="lead">
+      Desarrollador backend senior con 7+ años construyendo sistemas para empresas como Rappi, Culqi y FEMSA.
+      Te ayudo a lanzar tu producto, conectar pagos y facturación, y a que tu sistema aguante cuando el negocio crece.
+      Hablas directo conmigo, sin intermediarios.
+    </p>
 
-      <p class="hero-value">
-        Diseño y escalo <strong>backends críticos</strong>: microservicios,
-        arquitecturas <strong>event-driven con Kafka</strong> y soluciones cloud en
-        <strong>AWS</strong> para fintech, pagos y plataformas transaccionales que no pueden
-        fallar.
-      </p>
+    <div class="cta-row">
+      <a class="btn btn--acc" href={waHref} target="_blank" rel="noopener noreferrer">
+        <MessageCircle size={19} aria-hidden="true" />
+        Hablemos de tu proyecto
+      </a>
+      <a class="btn btn--line" href="#services">Ver servicios</a>
+    </div>
 
-      <footer class="print">
-        {printInfo}
-      </footer>
-
-      <div class="hero-actions no-print">
-        {
-          email && (
-            <div class="cta-row">
-              <a class="hero-btn whatsapp" href={waHref} target="_blank" rel="noopener noreferrer" title="Escribime por WhatsApp">
-                <WhatsApp size={18} />
-                <span>Hablemos de tu proyecto</span>
-                <ArrowRight size={16} class="btn-arrow" />
-              </a>
-              <a class="hero-btn secondary" href={mailto} title={`Escribir a ${name}`}>
-                <Mail />
-                <span>Email</span>
-              </a>
-              <a class="hero-btn secondary" href="#services">
-                <span>Ver servicios</span>
-              </a>
-            </div>
-          )
-        }
-
-        <div class="hero-meta">
-          <div class="social-links">
-            {phone && (
-              <a
-                class="social-link"
-                href={`tel:${phone}`}
-                title={`Llamar a ${name}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Phone />
-              </a>
-            )}
-            {profiles.map(({ network, url }) => {
-              const Icon = SOCIAL_ICONS[network]
-              if (!Icon) return null
-              return (
-                <a
-                  class="social-link"
-                  href={url}
-                  title={`Ver perfil de ${name} en ${network}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Icon />
-                </a>
-              )
-            })}
-          </div>
-
-          <a class="cv-link" href="/cv_english.json" download title="Descargar CV">
-            <Download size={15} />
-            <span>Descargar CV</span>
-          </a>
+    <dl class="stats">
+      {STATS.map(({ value, label }) => (
+        <div class="stat">
+          <dt>{value}</dt>
+          <dd>{label}</dd>
         </div>
-      </div>
-
-      <div class="hero-trust">
-        {TRUST.map(({ value, label: trustLabel }) => (
-          <div class="trust-item">
-            <span class="trust-value">{value}</span>
-            <span class="trust-label">{trustLabel}</span>
-          </div>
-        ))}
-      </div>
-    </div>
-
-    <div class="hero-image">
-      <div class="image-container">
-        <div class="image-glow" aria-hidden="true"></div>
-        <img src={image} alt={`${name} — ${label}`} width="280" height="280" loading="eager" />
-      </div>
-    </div>
-  </div>
-
-  <div class="hero-marquee no-print" aria-label="Empresas y tecnologías con las que trabajé">
-    <div class="marquee-track">
-      {[...MARQUEE, ...MARQUEE].map((item) => (
-        <span class="marquee-item">{item}<span class="marquee-dot" aria-hidden="true">•</span></span>
       ))}
-    </div>
+    </dl>
+
+    <p class="hire-label">Puedes contratarme para</p>
+    <ul class="hire">
+      {HIRE.map(({ Icon, text }) => (
+        <li class="hire-card">
+          <Icon size={24} aria-hidden="true" />
+          <span>{text}</span>
+        </li>
+      ))}
+    </ul>
   </div>
-</Section>
+</section>
 
 <style>
-  .hero-container {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: center;
-    gap: 4rem;
-    min-height: 62vh;
+  .hero {
     position: relative;
-    padding-top: 0.5rem;
-  }
-
-  .hero-content {
-    display: flex;
-    flex-direction: column;
-    gap: 1.15rem;
-    max-width: 620px;
-  }
-
-  /* ── Badge ──────────────────────────────────────────────── */
-  .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    background: var(--green-muted);
-    border: 1px solid var(--green-border);
-    padding: 0.45rem 0.95rem;
-    border-radius: var(--r-full);
-    font-size: 0.82rem;
-    font-weight: 500;
-    color: #2f6b45;
-    width: fit-content;
-    backdrop-filter: blur(10px);
-  }
-
-  .status-dot {
-    width: 8px;
-    height: 8px;
-    background: var(--green);
-    border-radius: 50%;
-    animation: pulse 2s infinite;
-    flex-shrink: 0;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.5); }
-    50% { opacity: 0.6; box-shadow: 0 0 0 5px rgba(52, 211, 153, 0); }
-  }
-
-  .hero-title {
-    font-family: var(--font-display);
-    font-size: clamp(2.8rem, 6.5vw, 5rem);
-    font-weight: 600;
-    line-height: 0.98;
-    margin: 0;
-    letter-spacing: -0.02em;
-    color: var(--text-1);
-  }
-
-  .hero-role {
-    font-size: 0.8rem;
-    font-weight: 600;
-    color: var(--text-3);
-    line-height: 1.6;
-    margin: 0;
-    text-transform: uppercase;
-    letter-spacing: 0.16em;
-  }
-
-  .hero-value {
-    font-size: clamp(0.98rem, 1.6vw, 1.08rem);
-    line-height: 1.7;
-    color: var(--text-2);
-    margin: 0;
-    max-width: 560px;
-    text-wrap: pretty;
-  }
-
-  .hero-value strong {
-    color: var(--text-1);
-    font-weight: 600;
-  }
-
-  /* ── Actions ────────────────────────────────────────────── */
-  .hero-actions {
-    display: flex;
-    flex-direction: column;
-    gap: 1.35rem;
-    margin-top: 0.5rem;
-  }
-
-  .cta-row {
-    display: flex;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-  }
-
-  .hero-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    padding: 0.85rem 1.5rem;
-    border-radius: var(--r-md);
-    font-weight: 600;
-    font-size: 0.92rem;
-    transition: all 0.28s var(--ease);
-    width: fit-content;
-    position: relative;
-  }
-
-  .hero-btn.primary {
-    background: var(--accent);
-    color: #ffffff;
-    border: 1px solid var(--accent);
-    box-shadow: 0 10px 30px rgba(89, 9, 7, 0.20);
-  }
-
-  .hero-btn.primary:hover {
-    background: var(--accent-hover);
-    border-color: var(--accent-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 14px 38px rgba(89, 9, 7, 0.30);
-  }
-
-  .hero-btn.primary .btn-arrow {
-    transition: transform 0.28s var(--ease);
-  }
-
-  .hero-btn.primary:hover .btn-arrow {
-    transform: translateX(3px);
-  }
-
-  .hero-btn.secondary {
-    background: var(--surface);
-    border: 1px solid var(--border-hov);
-    color: var(--text-1);
-  }
-
-  .hero-btn.secondary:hover {
-    background: var(--surface-2);
-    border-color: var(--accent-border);
-    color: var(--accent);
-    transform: translateY(-2px);
-  }
-
-  .hero-btn.whatsapp {
-    background: var(--accent);
-    color: #F6ECD8;
-    border: 1px solid var(--accent);
-    box-shadow: 0 10px 24px rgba(89, 9, 7, 0.18);
-  }
-
-  .hero-btn.whatsapp:hover {
-    background: var(--accent-hover);
-    border-color: var(--accent-hover);
-    color: #F6ECD8;
-    transform: translateY(-2px);
-    box-shadow: 0 14px 34px rgba(89, 9, 7, 0.28);
-  }
-
-  .hero-btn.whatsapp .btn-arrow { transition: transform 0.28s var(--ease); }
-  .hero-btn.whatsapp:hover .btn-arrow { transform: translateX(3px); }
-
-  .hero-meta {
-    display: flex;
-    align-items: center;
-    gap: 1.25rem;
-    flex-wrap: wrap;
-  }
-
-  .social-links {
-    display: flex;
-    gap: 0.6rem;
-  }
-
-  .social-link {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 42px;
-    height: 42px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--r-sm);
-    color: var(--text-3);
-    transition: all var(--t-fast) var(--ease);
-  }
-
-  .social-link:hover {
-    background: var(--accent-muted);
-    border-color: var(--accent-border);
-    color: var(--accent);
-    transform: translateY(-1px);
-  }
-
-  .cv-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    font-size: 0.82rem;
-    font-weight: 500;
-    color: var(--text-3);
-    transition: color var(--t-fast) var(--ease);
-  }
-
-  .cv-link:hover { color: var(--text-1); }
-
-  /* ── Trust strip ────────────────────────────────────────── */
-  .hero-trust {
-    display: flex;
-    align-items: center;
-    gap: 2rem;
-    margin-top: 0.75rem;
-    padding-top: 1.35rem;
-    border-top: 1px solid var(--border);
-    flex-wrap: wrap;
-  }
-
-  .trust-item {
-    display: flex;
-    flex-direction: column;
-    gap: 0.1rem;
-  }
-
-  .trust-value {
-    font-size: 1.15rem;
-    font-weight: 800;
-    color: var(--text-1);
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-  }
-
-  .trust-label {
-    font-size: 0.74rem;
-    color: var(--text-3);
-    font-weight: 500;
-  }
-
-  /* ── Image ──────────────────────────────────────────────── */
-  .hero-image {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .image-container {
-    position: relative;
-    width: 288px;
-    height: 288px;
-  }
-
-  .image-glow {
-    position: absolute;
-    inset: -18%;
-    z-index: 0;
-    border-radius: 50%;
-    background:
-      radial-gradient(closest-side, rgba(232, 210, 181, 0.30), transparent 70%),
-      radial-gradient(closest-side at 70% 30%, rgba(165, 167, 155, 0.55), transparent 70%);
-    filter: blur(34px);
-    opacity: 0.9;
-  }
-
-  .image-container img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: var(--r-xl);
-    border: 1px solid var(--border-hov);
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
-    transition: all 0.4s var(--ease);
-    position: relative;
-    z-index: 1;
-  }
-
-  .image-container:hover img {
-    transform: translateY(-3px) scale(1.015);
-    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
-  }
-
-  /* ── Responsive ─────────────────────────────────────────── */
-  @media (max-width: 860px) {
-    .hero-container {
-      grid-template-columns: 1fr;
-      gap: 2.5rem;
-      text-align: center;
-      min-height: auto;
-    }
-
-    .hero-content {
-      order: 2;
-      align-items: center;
-    }
-
-    .hero-image {
-      order: 1;
-    }
-
-    .image-container {
-      width: 220px;
-      height: 220px;
-    }
-
-    .hero-actions {
-      align-items: center;
-    }
-
-    .cta-row {
-      justify-content: center;
-    }
-
-    .hero-meta {
-      justify-content: center;
-    }
-
-    .social-links {
-      justify-content: center;
-    }
-
-    .hero-trust {
-      justify-content: center;
-      gap: 1.75rem;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .image-container {
-      width: 180px;
-      height: 180px;
-    }
-
-    .cta-row {
-      flex-direction: column;
-      align-items: stretch;
-      width: 100%;
-    }
-
-    .hero-btn {
-      width: 100%;
-      justify-content: center;
-    }
-  }
-
-  /* ── Motion ─────────────────────────────────────────────── */
-  @keyframes riseIn {
-    from { opacity: 0; transform: translateY(22px); }
-    to   { opacity: 1; transform: none; }
-  }
-
-  @keyframes floatGlow {
-    0%, 100% { opacity: 0.7; transform: scale(1); }
-    50% { opacity: 1; transform: scale(1.07); }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-badge  { animation: riseIn 0.55s var(--ease) both; animation-delay: 0.05s; }
-    .hero-title  { animation: riseIn 0.65s var(--ease) both; animation-delay: 0.12s; }
-    .hero-role   { animation: riseIn 0.65s var(--ease) both; animation-delay: 0.20s; }
-    .hero-value  { animation: riseIn 0.65s var(--ease) both; animation-delay: 0.28s; }
-    .hero-actions{ animation: riseIn 0.65s var(--ease) both; animation-delay: 0.36s; }
-    .hero-trust  { animation: riseIn 0.65s var(--ease) both; animation-delay: 0.44s; }
-    .hero-image  { animation: riseIn 0.80s var(--ease) both; animation-delay: 0.22s; }
-    .image-glow  { animation: floatGlow 6s ease-in-out infinite; }
-  }
-
-  /* Keep hero content above decorative blobs */
-  .hero-content, .hero-image { position: relative; z-index: 1; }
-
-  /* Decorative drifting blobs */
-  .hero-container::before,
-  .hero-container::after {
-    content: '';
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(64px);
-    z-index: 0;
-    pointer-events: none;
-    opacity: 0.55;
-  }
-  .hero-container::before {
-    width: 320px; height: 320px;
-    top: -60px; left: -70px;
-    background: rgba(165, 167, 155, 0.65);
-  }
-  .hero-container::after {
-    width: 260px; height: 260px;
-    bottom: -70px; right: 16%;
-    background: rgba(232, 210, 181, 0.10);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .hero-container::before { animation: drift1 14s ease-in-out infinite; }
-    .hero-container::after  { animation: drift2 18s ease-in-out infinite; }
-    .image-container::before { animation: spinRing 14s linear infinite; }
-  }
-
-  @keyframes drift1 {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    50%      { transform: translate(28px, 22px) scale(1.08); }
-  }
-  @keyframes drift2 {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    50%      { transform: translate(-26px, -18px) scale(1.06); }
-  }
-  @keyframes spinRing {
-    to { transform: rotate(360deg); }
-  }
-
-  /* Rotating gradient ring behind the portrait */
-  .image-container::before {
-    content: '';
-    position: absolute;
-    inset: -14px;
-    border-radius: 34px;
-    z-index: 0;
-    background: conic-gradient(from 0deg, #590907, #E8D2B5, #A5A79B, #590907);
-    filter: blur(16px);
-    opacity: 0.55;
-  }
-
-  /* ── Marquee ─────────────────────────────────────────────── */
-  .hero-marquee {
-    position: relative;
-    margin-top: 2.75rem;
     overflow: hidden;
-    -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-    mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-  }
-  .marquee-track {
-    display: flex;
-    width: max-content;
-    animation: marquee 32s linear infinite;
-  }
-  .marquee-item {
-    display: inline-flex;
-    align-items: center;
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--text-3);
-    white-space: nowrap;
-  }
-  .marquee-dot {
-    color: var(--accent);
-    opacity: 0.55;
-    margin: 0 1.4rem;
-  }
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to   { transform: translateX(-50%); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .marquee-track { animation: none; }
+    background: var(--ink);
+    color: #fff;
+    padding-block: clamp(3.5rem, 7vw, 5.5rem) clamp(3rem, 6vw, 5rem);
   }
 
-  /* ── Editorial refinements ─────────────────────────────── */
-  .hero-container::before,
-  .hero-container::after { display: none !important; }
-  .image-container::before { display: none !important; }
-  .image-container::after {
-    content: '';
+  .glow {
     position: absolute;
-    inset: -14px -14px 18px 18px;
-    border: 1px solid var(--border-hov);
-    border-radius: 2px;
-    z-index: 0;
+    top: -260px;
+    left: 50%;
+    width: 640px;
+    height: 640px;
+    transform: translateX(-50%);
+    background: radial-gradient(closest-side, rgba(255, 75, 31, 0.35), rgba(255, 75, 31, 0));
     pointer-events: none;
   }
-  .image-glow {
-    background:
-      radial-gradient(closest-side, rgba(165, 167, 155, 0.55), transparent 70%),
-      radial-gradient(closest-side at 65% 35%, rgba(89, 9, 7, 0.12), transparent 70%);
-    opacity: 0.7;
+  .ring {
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.08);
+    pointer-events: none;
   }
-  .trust-value { font-family: var(--font-display); font-weight: 600; }
+  .ring--1 { left: -160px; top: 260px; }
+  .ring--2 { right: -160px; top: -120px; }
+
+  .hero-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 2rem;
+  }
+
+  .intro {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.5rem 1.1rem 0.5rem 0.5rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    text-align: left;
+  }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+  .intro-text { display: flex; flex-direction: column; gap: 1px; }
+  .intro-name { font-size: 0.875rem; font-weight: 600; }
+  .intro-status { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; color: rgba(255, 255, 255, 0.65); }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #2FD16B; }
+
+  h1 {
+    color: #fff;
+    font-size: clamp(2.5rem, 7vw, 5.25rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    max-width: 1040px;
+    text-wrap: balance;
+  }
+
+  .lead {
+    max-width: 760px;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: clamp(1rem, 1.6vw, 1.1875rem);
+    line-height: 1.55;
+  }
+
+  .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
+
+  .stats { display: flex; margin: 0; padding-top: 1rem; }
+  .stat { padding-inline: clamp(1.25rem, 4vw, 3.5rem); text-align: center; }
+  .stat + .stat { border-left: 1px solid rgba(255, 255, 255, 0.15); }
+  dt { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+  dd { margin: 0.25rem auto 0; max-width: 190px; font-size: 0.8125rem; color: rgba(255, 255, 255, 0.6); }
+
+  .hire-label {
+    margin-top: 1rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.5);
+  }
+
+  .hire { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: -0.5rem; }
+  .hire-card {
+    min-height: 132px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.375rem;
+    text-align: left;
+    border-radius: 1.125rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    font-weight: 600;
+    line-height: 1.3;
+    color: #fff;
+  }
+  .hire-card :global(svg) { color: var(--acc); }
+
+  @media (max-width: 900px) {
+    .hire { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 600px) {
+    .stats { flex-direction: column; gap: 1.25rem; }
+    .stat + .stat { border-left: 0; }
+    .intro-name { font-size: 0.8125rem; }
+    .hire { grid-template-columns: 1fr; }
+    .hire-card { min-height: 0; flex-direction: row; align-items: center; justify-content: flex-start; }
+    .cta-row .btn { width: 100%; }
+  }
 </style>

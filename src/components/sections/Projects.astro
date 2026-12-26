@@ -1,202 +1,223 @@
 ---
-import Section from "../Section.astro"
-import GitHub from "@/icons/GitHub.astro"
-import { ExternalLink, CircleDot } from 'lucide-astro'
+import { Check, ArrowUpRight } from 'lucide-astro'
 import { projects } from "@cv"
+
+const pdm = projects.find((p: { name: string }) => p.name === 'PDM Monitor')
+const clinic = projects.find((p: { name: string }) => p.name === 'Clínica Carita Feliz')
+
+const FEATURES = [
+  'Plantilla Clásica o PDF de hasta 10 MB',
+  'Link público + linktree para tu Instagram',
+  'Acceso por código al correo, sin contraseña',
+]
+
+const DISHES = [
+  { name: 'Ceviche clásico', price: 'S/ 38', desc: 'Pesca del día, limón, camote y choclo.' },
+  { name: 'Tiradito al ají amarillo', price: 'S/ 36', desc: 'Lenguado, crema de ají y cancha.' },
+  { name: 'Causa de langostinos', price: 'S/ 32', desc: 'Papa amarilla, palta y salsa golf.' },
+]
+
+const MODULES = ['Urgencias', 'Hospitalización', 'Facturación', 'Seguros', 'Reservas', 'Pagos online']
+
+// Deterministic vibration-like waveform for the PDM Monitor visual
+const W = 540
+const Hh = 120
+const wave = Array.from({ length: 61 }, (_, i) => {
+  const x = (i * W) / 60
+  const burst = i > 38 && i < 46 ? Math.sin(i * 4) * 63 : 0
+  const y = Hh / 2 + Math.sin(i * 0.55) * 35 + Math.sin(i * 1.9) * 21 + burst
+  return `${i ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`
+}).join(' ')
 ---
 
-<Section title="Proyectos" id="projects">
-  <div class="projects-grid">
-    {
-      projects.map(({ url, description, highlights, name, isActive, github }) => (
-        <div class="project-card">
-          <div class="card-header">
-            <div class="project-info">
-              <div class="project-title-row">
-                <h3 class="project-name">{name}</h3>
-                {isActive && (
-                  <span class="active-badge">
-                    <CircleDot size={11} />
-                    En producción
-                  </span>
-                )}
+<section class="sec sec--bg" id="projects">
+  <div class="container">
+    <header class="sec-head">
+      <div>
+        <p class="eyebrow">05 / Proyectos propios</p>
+        <h2 class="sec-title">Productos que diseñé y construí de punta a punta</h2>
+      </div>
+      <p class="sec-lead">
+        No solo trabajo en equipos grandes: también lanzo mis propios productos. Eso significa que entiendo el negocio
+        detrás del código.
+      </p>
+    </header>
+
+    <article class="featured">
+      <div class="featured-copy">
+        <span class="badge">Producto propio · SaaS</span>
+        <h3>ylacarta</h3>
+        <p class="featured-lead">
+          Carta digital gratis para restaurantes del Perú. Hazla con una plantilla o sube tu PDF, compártela con un link y
+          recibe pedidos por WhatsApp sin comisiones.
+        </p>
+        <ul class="features">
+          {FEATURES.map((f) => (
+            <li><Check size={18} aria-hidden="true" />{f}</li>
+          ))}
+        </ul>
+        <a class="btn btn--ink" href="https://ylacarta.com" target="_blank" rel="noopener noreferrer">
+          Visitar ylacarta.com <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+      </div>
+
+      <div class="featured-visual" aria-hidden="true">
+        <div class="glow"></div>
+        <div class="phone">
+          <div class="screen">
+            <span class="brand">Ylacarta</span>
+            <span class="place">Cevichería · Barranco</span>
+            <div class="tabs">
+              <span class="tab tab--on">Entradas</span><span class="tab">Fondos</span><span class="tab">Bebidas</span>
+            </div>
+            {DISHES.map((d) => (
+              <div class="dish">
+                <div class="dish-row"><strong>{d.name}</strong><span class="price">{d.price}</span></div>
+                <span class="dish-desc">{d.desc}</span>
               </div>
-            </div>
-            <div class="project-actions">
-              {github && (
-                <a class="action-btn" href={github} target="_blank" title={`Código fuente de ${name}`}>
-                  <GitHub />
-                </a>
-              )}
-              {url && (
-                <a class="action-btn" href={url} target="_blank" title={`Ver ${name}`}>
-                  <ExternalLink size={16} />
-                </a>
-              )}
-            </div>
-          </div>
-
-          <div class="card-body">
-            <p class="project-description">{description}</p>
-          </div>
-
-          <div class="card-footer">
-            <div class="project-tags">
-              {highlights.map((tag: string) => (
-                <span class="project-tag">{tag}</span>
-              ))}
-            </div>
+            ))}
+            <span class="order">Pedir por WhatsApp</span>
           </div>
         </div>
-      ))
-    }
+      </div>
+    </article>
+
+    <div class="pair">
+      <article class="project">
+        <div class="visual visual--wave" aria-hidden="true">
+          <span class="live"><i></i>vibración · mm/s</span>
+          <svg viewBox={`0 0 ${W} ${Hh}`} preserveAspectRatio="none">
+            <line x1="0" y1={Hh / 2} x2={W} y2={Hh / 2} stroke="var(--line)" stroke-dasharray="4 4" />
+            <path d={wave} fill="none" stroke="var(--acc)" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+          </svg>
+        </div>
+        <div class="body">
+          <p class="eyebrow">SaaS · Monitoreo predictivo</p>
+          <h3>PDM Monitor</h3>
+          <p>{pdm?.description ?? 'Plataforma de monitoreo predictivo para análisis de vibraciones industriales.'}</p>
+          <ul class="tags">{(pdm?.highlights ?? []).map((t: string) => <li class="tag">{t}</li>)}</ul>
+          {pdm?.url && <a class="visit" href={pdm.url} target="_blank" rel="noopener noreferrer">Ver proyecto <ArrowUpRight size={15} aria-hidden="true" /></a>}
+        </div>
+      </article>
+
+      <article class="project">
+        <div class="visual visual--modules" aria-hidden="true">
+          {MODULES.map((m, i) => (
+            <span class="module"><i class:list={[i % 2 ? 'dot--ink' : 'dot--acc']}></i>{m}</span>
+          ))}
+        </div>
+        <div class="body">
+          <p class="eyebrow">Sistema médico integral</p>
+          <h3>Clínica Carita Feliz</h3>
+          <p>{clinic?.description ?? 'Sistema médico integral para clínica.'}</p>
+          <ul class="tags">{(clinic?.highlights ?? []).map((t: string) => <li class="tag">{t}</li>)}</ul>
+          {clinic?.url && <a class="visit" href={clinic.url} target="_blank" rel="noopener noreferrer">Ver proyecto <ArrowUpRight size={15} aria-hidden="true" /></a>}
+        </div>
+      </article>
+    </div>
   </div>
-</Section>
+</section>
 
 <style>
-  .projects-grid {
+  /* ── Featured: ylacarta ─────────────────────────────────── */
+  .featured {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: 1fr 1fr;
+    min-height: 540px;
+    border-radius: 1.75rem;
+    background: var(--white);
+    border: 1px solid var(--line);
+    overflow: hidden;
   }
+  .featured-copy { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 1.25rem; padding: clamp(1.75rem, 4vw, 3.5rem); }
+  .badge {
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+    background: var(--acc-soft);
+    color: var(--acc);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .featured-copy h3 { font-size: clamp(2.75rem, 6vw, 4rem); font-weight: 700; letter-spacing: -0.05em; line-height: 1; }
+  .featured-lead { font-size: 1.125rem; line-height: 1.55; max-width: 520px; }
+  .features { display: flex; flex-direction: column; gap: 0.6rem; }
+  .features li { display: flex; align-items: center; gap: 0.6rem; font-weight: 500; color: var(--ink); }
+  .features :global(svg) { color: var(--acc); flex-shrink: 0; }
 
-  .project-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--r-lg);
-    padding: 1.75rem;
+  .featured-visual { position: relative; background: var(--acc-soft); overflow: hidden; display: flex; justify-content: center; align-items: flex-end; padding-top: 3.5rem; min-height: 420px; }
+  .glow {
+    position: absolute;
+    left: 50%; top: 50%;
+    width: 460px; height: 460px;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(closest-side, rgba(255, 75, 31, 0.35), rgba(255, 75, 31, 0));
+  }
+  .phone {
+    position: relative;
+    width: min(300px, 70%);
+    height: 460px;
+    padding: 10px 10px 0;
+    border-radius: 44px 44px 0 0;
+    background: var(--ink);
+  }
+  .screen {
+    height: 100%;
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
-    transition: all var(--t-base) var(--ease);
-    position: relative;
+    gap: 0.85rem;
+    padding: 2rem 1.25rem 1.25rem;
+    border-radius: 34px 34px 0 0;
+    background: #fff;
     overflow: hidden;
-    height: 100%;
   }
+  .brand { font-family: var(--font-display); font-weight: 700; font-size: 1.625rem; letter-spacing: -0.04em; color: var(--ink); }
+  .place { font-size: 0.8125rem; color: var(--muted); margin-top: -0.5rem; }
+  .tabs { display: flex; gap: 0.5rem; }
+  .tab { padding: 0.4rem 0.8rem; border-radius: 999px; background: var(--bg); color: var(--muted); font-size: 0.75rem; font-weight: 600; }
+  .tab--on { background: var(--ink); color: #fff; }
+  .dish { display: flex; flex-direction: column; gap: 0.25rem; padding-bottom: 0.85rem; border-bottom: 1px solid var(--line); }
+  .dish-row { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.875rem; }
+  .price { font-weight: 700; color: var(--acc); font-size: 0.875rem; }
+  .dish-desc { font-size: 0.75rem; color: var(--muted); }
+  .order { margin-top: 0.25rem; padding: 0.8rem; border-radius: 0.85rem; background: var(--green); color: #fff; text-align: center; font-size: 0.8125rem; font-weight: 700; }
 
-  .project-card:hover {
-    background: var(--surface-hov);
-    border-color: var(--border-hov);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05);
+  /* ── Secondary projects ─────────────────────────────────── */
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.25rem; }
+  .project { display: flex; flex-direction: column; border-radius: 1.5rem; background: var(--white); border: 1px solid var(--line); overflow: hidden; }
+  .visual { position: relative; height: 200px; background: var(--bg); }
+  .visual--wave svg { position: absolute; inset: 40px 30px 40px; width: calc(100% - 60px); height: 120px; }
+  .live {
+    position: absolute; top: 16px; left: 24px;
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.3rem 0.65rem; border-radius: 999px; background: #fff; border: 1px solid var(--line);
+    font-family: var(--font-mono); font-size: 0.6875rem; color: var(--muted);
   }
-
-  /* Header */
-  .card-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1rem;
+  .live i { width: 7px; height: 7px; border-radius: 50%; background: var(--acc); }
+  .visual--modules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.875rem; padding: 2rem 1.875rem; align-content: center; }
+  .module {
+    display: flex; align-items: center; gap: 0.6rem; padding: 1rem 0.9rem;
+    border-radius: 0.75rem; background: #fff; border: 1px solid var(--line);
+    font-size: 0.8125rem; font-weight: 600; color: var(--ink);
   }
+  .module i { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .dot--acc { background: var(--acc); }
+  .dot--ink { background: var(--ink); }
 
-  .project-info {
-    flex: 1;
-    min-width: 0;
+  .body { display: flex; flex-direction: column; gap: 0.75rem; padding: 2rem; flex: 1; }
+  .body .eyebrow { margin-bottom: 0; font-size: 0.75rem; }
+  .body h3 { font-size: 1.75rem; font-weight: 700; letter-spacing: -0.03em; }
+  .body p:not(.eyebrow) { font-size: 0.9375rem; line-height: 1.55; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.25rem; }
+  .visit { margin-top: auto; padding-top: 0.5rem; display: inline-flex; align-items: center; gap: 0.35rem; font-weight: 600; font-size: 0.9375rem; color: var(--acc); }
+  .visit:hover { text-decoration: underline; }
+
+  @media (max-width: 900px) {
+    .featured { grid-template-columns: 1fr; }
+    .pair { grid-template-columns: 1fr; }
   }
-
-  .project-title-row {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    flex-wrap: wrap;
-  }
-
-  .project-name {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: var(--text-1);
-    margin: 0;
-    line-height: 1.3;
-  }
-
-  .active-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.3rem;
-    background: rgba(63, 125, 82, 0.12);
-    border: 1px solid rgba(63, 125, 82, 0.30);
-    color: #2f6b45;
-    padding: 0.2rem 0.55rem;
-    border-radius: 20px;
-    font-size: 0.7rem;
-    font-weight: 600;
-  }
-
-  .project-actions {
-    display: flex;
-    gap: 0.5rem;
-    align-items: center;
-    flex-shrink: 0;
-  }
-
-  .action-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 9px;
-    color: var(--text-3);
-    transition: all 0.25s ease;
-  }
-
-  .action-btn:hover {
-    background: var(--accent-muted);
-    border-color: var(--accent-border);
-    color: var(--accent);
-    transform: translateY(-1px);
-  }
-
-  /* Body */
-  .card-body {
-    flex: 1;
-  }
-
-  .project-description {
-    color: var(--text-2);
-    line-height: 1.7;
-    margin: 0;
-    font-size: 0.875rem;
-  }
-
-  /* Footer */
-  .card-footer {
-    margin-top: auto;
-  }
-
-  .project-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.35rem;
-  }
-
-  .project-tag {
-    background: rgba(165, 167, 155, 0.20);
-    border: 1px solid rgba(165, 167, 155, 0.45);
-    color: var(--accent-2);
-    padding: 0.2rem 0.6rem;
-    border-radius: 7px;
-    font-size: 0.72rem;
-    font-weight: 500;
-    white-space: nowrap;
-    transition: all 0.2s ease;
-  }
-
-  .project-tag:hover {
-    background: rgba(165, 167, 155, 0.30);
-    border-color: rgba(165, 167, 155, 0.60);
-  }
-
-  /* Responsive */
-  @media (max-width: 768px) {
-    .projects-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .project-card {
-      padding: 1.25rem;
-    }
+  @media (max-width: 480px) {
+    .visual--modules { grid-template-columns: repeat(2, 1fr); }
   }
 </style>

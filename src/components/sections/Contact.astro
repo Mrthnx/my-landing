@@ -1,0 +1,66 @@
+---
+import { basics } from "@cv"
+import { MessageCircle, Mail } from 'lucide-astro'
+
+const { phone, email } = basics
+const waNumber = phone.replace(/[^0-9]/g, '')
+const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent('Hola Marthin, vi tu landing y quiero conversar sobre un proyecto.')}`
+const mailto = `mailto:${email}?subject=${encodeURIComponent('Proyecto / consultoría — Hablemos')}`
+const phoneDisplay = `+${waNumber.slice(0, 2)} ${waNumber.slice(2, 5)} ${waNumber.slice(5, 8)} ${waNumber.slice(8)}`
+---
+
+<section class="sec sec--white contact-sec" id="contact">
+  <div class="container">
+    <div class="panel">
+      <div class="ring ring--1" aria-hidden="true"></div>
+      <div class="ring ring--2" aria-hidden="true"></div>
+
+      <div class="copy">
+        <p class="label">Contacto</p>
+        <h2>¿Tienes un sistema que escalar o una web que lanzar?</h2>
+        <p class="sub">Cuéntame qué necesitas. Te respondo con un plan claro, sin letra chica.</p>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn--white" href={waHref} target="_blank" rel="noopener noreferrer">
+          <MessageCircle size={20} aria-hidden="true" /> WhatsApp {phoneDisplay}
+        </a>
+        <a class="btn btn--outline-white" href={mailto}>
+          <Mail size={20} aria-hidden="true" /> {email}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-sec { border-top: 0; padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(3rem, 6vw, 6rem); }
+
+  .panel {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+    padding: clamp(2rem, 5vw, 4.5rem);
+    border-radius: 2rem;
+    background: var(--acc);
+  }
+  .ring { position: absolute; border-radius: 50%; border: 2px solid rgba(255, 255, 255, 0.2); pointer-events: none; }
+  .ring--1 { width: 640px; height: 640px; right: -60px; top: -180px; }
+  .ring--2 { width: 440px; height: 440px; right: 40px; top: -80px; }
+
+  .copy { position: relative; display: flex; flex-direction: column; gap: 1.25rem; max-width: 660px; }
+  .label { font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.85); }
+  h2 { color: #fff; font-size: clamp(2rem, 4.4vw, 3.25rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1.05; }
+  .sub { color: rgba(255, 255, 255, 0.92); font-size: 1.125rem; }
+
+  .actions { position: relative; display: flex; flex-direction: column; gap: 0.75rem; width: 100%; max-width: 360px; flex-shrink: 0; }
+  .actions .btn { padding: 1.2rem 1.5rem; }
+
+  @media (max-width: 900px) {
+    .panel { flex-direction: column; align-items: flex-start; }
+    .actions { max-width: none; }
+  }
+</style>

@@ -1,0 +1,66 @@
+---
+const STEPS = [
+  {
+    title: 'Conversamos',
+    text: 'Me escribes por WhatsApp o email y me cuentas qué necesitas, tu situación y tus plazos. Sin compromiso.',
+  },
+  {
+    title: 'Te propongo un plan',
+    text: 'Reviso tu caso y te devuelvo una propuesta clara: qué se hará, en qué orden, cuánto tiempo y cuánto cuesta.',
+  },
+  {
+    title: 'Construyo y te entrego',
+    text: 'Desarrollo con avances visibles, lo publico en producción y te dejo todo documentado para que no dependas de mí.',
+    last: true,
+  },
+]
+---
+
+<section class="sec sec--bg" id="process">
+  <div class="container">
+    <header class="sec-head">
+      <div>
+        <p class="eyebrow">07 / Proceso</p>
+        <h2 class="sec-title">Cómo trabajamos juntos</h2>
+      </div>
+      <p class="sec-lead">Un proceso simple y transparente, para que siempre sepas qué se hace y cuándo.</p>
+    </header>
+
+    <ol class="steps">
+      {STEPS.map(({ title, text, last }, i) => (
+        <li class:list={['step', last && 'step--last']}>
+          <span class="n" aria-hidden="true">{i + 1}</span>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .step {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    min-height: 300px;
+    padding: 2rem;
+    border-radius: 1.25rem;
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+  .n { font-family: var(--font-display); font-size: 5.5rem; font-weight: 700; letter-spacing: -0.06em; line-height: 1; color: var(--acc); }
+  h3 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
+  p { font-size: 0.9375rem; line-height: 1.55; max-width: 340px; }
+
+  .step--last { background: var(--ink); border-color: var(--ink); }
+  .step--last h3 { color: #fff; }
+  .step--last p { color: rgba(255, 255, 255, 0.7); }
+
+  @media (max-width: 900px) {
+    .steps { grid-template-columns: 1fr; }
+    .step { min-height: 0; }
+    .n { font-size: 4rem; }
+  }
+</style>

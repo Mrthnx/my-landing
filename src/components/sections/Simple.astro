@@ -1,0 +1,89 @@
+---
+import { TriangleAlert, CreditCard, Rocket, Layers } from 'lucide-astro'
+
+const PROBLEMS = [
+  {
+    Icon: TriangleAlert,
+    title: 'Tu sistema se cae o va lento',
+    text: 'Lo diagnostico y lo dejo estable y rápido, con monitoreo para enterarme antes que tus clientes.',
+    tone: 'acc',
+  },
+  {
+    Icon: CreditCard,
+    title: 'Necesitas cobrar o facturar online',
+    text: 'Conecto pasarelas de pago, Yape y facturación electrónica sin cobros duplicados ni perdidos.',
+    tone: 'white',
+  },
+  {
+    Icon: Rocket,
+    title: 'Quieres lanzar un producto o web',
+    text: 'Lo diseño y lo construyo de punta a punta: desde la idea hasta que está en producción.',
+    tone: 'white',
+  },
+  {
+    Icon: Layers,
+    title: 'Tu sistema creció y es un desorden',
+    text: 'Lo reorganizo para que soporte más usuarios y se pueda seguir mejorando.',
+    tone: 'ink',
+  },
+]
+---
+
+<section class="sec sec--bg" id="simple">
+  <div class="container">
+    <header class="sec-head">
+      <div>
+        <p class="eyebrow">01 / En simple</p>
+        <h2 class="sec-title">¿Qué hago exactamente?</h2>
+      </div>
+      <p class="sec-lead">
+        Traducido a lenguaje de negocio: ayudo a empresas y emprendedores a que su software funcione, escale y genere
+        ingresos. Estos son los problemas que resuelvo.
+      </p>
+    </header>
+
+    <div class="grid">
+      {PROBLEMS.map(({ Icon, title, text, tone }) => (
+        <article class={`card card--${tone}`}>
+          <span class="icon-box"><Icon size={22} aria-hidden="true" /></span>
+          <div>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+
+  .card {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    min-height: 168px;
+    padding: 1.75rem;
+    border-radius: 1.25rem;
+    background: var(--white);
+    border: 1px solid var(--line);
+  }
+  .card h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.35rem; }
+  .card p { font-size: 0.9375rem; line-height: 1.5; max-width: 460px; }
+
+  .card--acc { background: var(--acc); border-color: var(--acc); }
+  .card--acc h3 { color: #fff; }
+  .card--acc p { color: rgba(255, 255, 255, 0.92); }
+  .card--acc .icon-box { background: #fff; color: var(--acc); }
+
+  .card--ink { background: var(--ink); border-color: var(--ink); }
+  .card--ink h3 { color: #fff; }
+  .card--ink p { color: rgba(255, 255, 255, 0.7); }
+  .card--ink .icon-box { background: var(--acc); }
+
+  @media (max-width: 800px) {
+    .grid { grid-template-columns: 1fr; }
+    .card { min-height: 0; }
+  }
+</style>

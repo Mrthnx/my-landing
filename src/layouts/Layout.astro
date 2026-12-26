@@ -65,7 +65,7 @@ const jsonLd = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0a0b0f" />
+    <meta name="theme-color" content="#0D1117" />
 
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
@@ -128,211 +128,121 @@ const jsonLd = {
 </html>
 
 <style is:global>
-  @import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Inter:ital,opsz,wght@0,14..32,300..800;1,14..32,300..500&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap');
 
-  /* ─── Design tokens ──────────────────────────────────────── */
   :root {
-    /* Backgrounds — editorial cream */
-    --bg:           #F3E7D3;
-    --bg-2:         #EFE0C8;
-    --surface:      #FAF2E4;
-    --surface-2:    #FCF7EE;
-    --surface-hov:  #F1E3CC;
+    --ink: #0D1117;
+    --muted: #5B6470;
+    --line: #DADDE3;
+    --bg: #F4F5F7;
+    --white: #FFFFFF;
+    --acc: #FF4B1F;
+    --acc-hover: #E63E14;
+    --acc-soft: #FFEDE7;
+    --acc-line: #FFD3C7;
+    --green: #1FA855;
 
-    /* Borders */
-    --border:       rgba(89, 9, 7, 0.16);
-    --border-hov:   rgba(89, 9, 7, 0.30);
+    --font-display: 'Schibsted Grotesk', 'Inter', system-ui, sans-serif;
+    --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
 
-    /* Text */
-    --text-1: #590907;
-    --text-2: #6b3a2c;
-    --text-3: #8a7561;
-
-    /* Accent — maroon + sage */
-    --accent:        #590907;
-    --accent-hover:  #7a1a12;
-    --accent-2:      #6f715f;
-    --accent-muted:  rgba(89, 9, 7, 0.07);
-    --accent-border: rgba(89, 9, 7, 0.22);
-    --sage:          #A5A79B;
-
-    /* Status */
-    --green:        #3f7d52;
-    --green-muted:  rgba(63, 125, 82, 0.12);
-    --green-border: rgba(63, 125, 82, 0.30);
-
-    /* Radius scale (editorial: minimal) */
-    --r-xs: 4px;
-    --r-sm: 6px;
-    --r-md: 10px;
-    --r-lg: 14px;
-    --r-xl: 20px;
-    --r-full: 9999px;
-
-    /* Transitions */
     --ease: cubic-bezier(0.4, 0, 0.2, 1);
-    --t-fast: 0.2s;
-    --t-base: 0.3s;
-
-    /* Elevation */
-    --shadow-sm: 0 1px 2px rgba(89, 9, 7, 0.08);
-    --shadow-md: 0 18px 44px rgba(89, 9, 7, 0.12);
-
-    /* Fonts */
-    --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --pad-x: clamp(1.25rem, 5.6vw, 5rem);
   }
 
-  /* ─── Reset ──────────────────────────────────────────────── */
   *, *::before, *::after { box-sizing: border-box; }
-
   figure { margin: 0; padding: 0; }
-
   ul { list-style: none; margin: 0; padding: 0; }
+  a { text-decoration: none; color: inherit; }
 
-  a {
-    text-decoration: none;
-    transition: color var(--t-fast) var(--ease);
-  }
-
-  /* ─── Selection & scrollbar ──────────────────────────────── */
-  ::selection { background: rgba(89, 9, 7, 0.16); color: #590907; }
-
-  * { scrollbar-color: rgba(89, 9, 7, 0.25) transparent; scrollbar-width: thin; }
-
-  /* ─── Base ───────────────────────────────────────────────── */
   html {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: var(--font-body);
     background: var(--bg);
-    color-scheme: light;
-    letter-spacing: -0.02rem;
+    color: var(--ink);
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
     margin: 0;
-    padding: 0;
     min-height: 100vh;
-    color: var(--text-1);
+    background: var(--bg);
+    color: var(--ink);
     overflow-x: hidden;
-    background-color: var(--bg);
-    background-image:
-      radial-gradient(62rem 62rem at 12% -16%, rgba(255, 255, 255, 0.6), transparent 60%),
-      radial-gradient(50rem 50rem at 106% -10%, rgba(165, 167, 155, 0.18), transparent 55%);
-    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
   }
 
-  /* Paper grain texture (editorial) */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    opacity: 0.05;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    background-size: 160px 160px;
+  ::selection { background: var(--acc); color: #fff; }
+  :focus-visible { outline: 2px solid var(--acc); outline-offset: 3px; }
+
+  h1, h2, h3, h4 { margin: 0; font-family: var(--font-display); line-height: 1.1; color: var(--ink); }
+  p { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.6; text-wrap: pretty; }
+  strong { color: var(--ink); }
+
+  /* ── Shared layout primitives ───────────────────────────── */
+  .container { max-width: 1440px; margin: 0 auto; padding-inline: var(--pad-x); }
+
+  .sec { padding-block: clamp(3.5rem, 8vw, 6rem); scroll-margin-top: 72px; }
+  .sec--white { background: var(--white); border-top: 1px solid var(--line); }
+  .sec--bg { background: var(--bg); }
+  .sec--dark { background: var(--ink); }
+  .sec--soft { background: var(--acc-soft); border-block: 1px solid var(--acc-line); position: relative; overflow: hidden; }
+
+  .sec-head {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    gap: 2rem 4rem; margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .sec-head > div { max-width: 760px; }
+  .sec-lead { max-width: 430px; font-size: 1.0625rem; line-height: 1.6; flex-shrink: 0; }
+  .eyebrow { font-family: var(--font-mono); font-size: 0.8125rem; letter-spacing: 0.03em; color: var(--acc); text-transform: uppercase; margin-bottom: 1rem; }
+  .sec-title { font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; letter-spacing: -0.035em; line-height: 1.05; }
+  .sec--dark .sec-title { color: #fff; }
+  .sec--dark .sec-lead { color: rgba(255,255,255,0.65); }
+
+  /* ── Buttons & tags ─────────────────────────────────────── */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+    padding: 1rem 1.75rem; border-radius: 999px; font-family: var(--font-body);
+    font-weight: 600; font-size: 1rem; line-height: 1; cursor: pointer; border: 1.5px solid transparent;
+    transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn--acc { background: var(--acc); color: #fff; }
+  .btn--acc:hover { background: var(--acc-hover); }
+  .btn--ink { background: var(--ink); color: #fff; }
+  .btn--line { border-color: rgba(255,255,255,0.35); color: #fff; }
+  .btn--line:hover { border-color: #fff; }
+  .btn--line-dark { border-color: var(--ink); color: var(--ink); }
+  .btn--white { background: #fff; color: var(--ink); }
+  .btn--outline-white { border-color: #fff; color: #fff; }
+
+  .tag {
+    display: inline-flex; padding: 0.3rem 0.65rem; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--bg); font-family: var(--font-mono); font-size: 0.75rem; color: var(--muted); line-height: 1.2;
+  }
+  .tag--dark { background: rgba(255,255,255,0.06); border-color: rgba(255,255,255,0.22); color: rgba(255,255,255,0.8); }
+
+  .icon-box {
+    width: 3rem; height: 3rem; border-radius: 0.75rem; background: var(--ink); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .icon-box--acc { background: var(--acc); }
+
+  @media (max-width: 900px) {
+    .sec-head { flex-direction: column; align-items: flex-start; }
+    .sec-lead { max-width: 560px; }
   }
 
-  /* Section auto-numbering (editorial) */
-  main { counter-reset: sec; }
-  main > section:not(:first-child) { counter-increment: sec; }
-
-  /* ─── Typography ─────────────────────────────────────────── */
-  h1, h2, h3, h4 {
-    margin: 0;
-    font-family: inherit;
-    line-height: 1.2;
-  }
-
-  h1 {
-    font-family: var(--font-display);
-    font-size: clamp(2.6rem, 5.5vw, 4.2rem);
-    font-weight: 600;
-    letter-spacing: -0.02em;
-    color: var(--text-1);
-  }
-
-  /* h2 SIN decoración global — la maneja Section.astro de forma scoped */
-  h2 {
-    font-family: var(--font-display);
-    font-size: clamp(1.7rem, 3vw, 2.3rem);
-    font-weight: 600;
-    color: var(--text-1);
-    letter-spacing: -0.015em;
-  }
-
-  h3 {
-    font-size: 1.1rem;
-    font-weight: 600;
-    color: var(--text-1);
-  }
-
-  h4 {
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: var(--text-2);
-  }
-
-  p {
-    color: var(--text-2);
-    font-size: 0.925rem;
-    line-height: 1.75;
-    margin: 0;
-    text-wrap: pretty;
-  }
-
-  strong { color: var(--text-1); }
-
-  /* ─── Reduced motion ─────────────────────────────────────── */
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-      animation-duration: 0.001ms !important;
-      animation-iteration-count: 1 !important;
-      transition-duration: 0.001ms !important;
-      scroll-behavior: auto !important;
-    }
-  }
-
-  /* ─── Print ──────────────────────────────────────────────── */
-  .print { display: none !important; }
-
-  @media print {
-    .no-print { display: none !important; }
-    .print    { display: block !important; }
-    astro-dev-toolbar { display: none !important; }
-    article { break-inside: avoid; }
-  }
-
-  /* ─── Motion ─────────────────────────────────────────────── */
-  @keyframes riseIn {
-    from { opacity: 0; transform: translateY(22px); }
-    to   { opacity: 1; transform: none; }
-  }
-
+  /* ── Reveal ─────────────────────────────────────────────── */
   @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      opacity: 0;
-      transform: translateY(28px);
-      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
-      will-change: opacity, transform;
-    }
-    .reveal.is-visible {
-      opacity: 1;
-      transform: none;
-    }
-    .reveal.is-visible :is(.service-card, .principle-card, .stat-card, .project-card) {
-      animation: riseIn 0.5s var(--ease) both;
-    }
-    .reveal.is-visible :is(.service-card, .principle-card, .stat-card, .project-card):nth-child(2) { animation-delay: 0.05s; }
-    .reveal.is-visible :is(.service-card, .principle-card, .stat-card, .project-card):nth-child(3) { animation-delay: 0.10s; }
-    .reveal.is-visible :is(.service-card, .principle-card, .stat-card, .project-card):nth-child(4) { animation-delay: 0.15s; }
-    .reveal.is-visible :is(.service-card, .principle-card, .stat-card, .project-card):nth-child(5) { animation-delay: 0.20s; }
-    .reveal.is-visible :is(.service-card, .principle-card, .stat-card, .project-card):nth-child(6) { animation-delay: 0.25s; }
-    .reveal.is-visible :is(.service-card, .principle-card, .stat-card, .project-card):nth-child(7) { animation-delay: 0.30s; }
-    .reveal.is-visible :is(.service-card, .principle-card, .stat-card, .project-card):nth-child(8) { animation-delay: 0.35s; }
+    .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+    .reveal.is-visible { opacity: 1; transform: none; }
   }
-
   @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
     .reveal { opacity: 1 !important; transform: none !important; }
   }
+
+  .print { display: none !important; }
+  @media print { .no-print { display: none !important; } .print { display: block !important; } astro-dev-toolbar { display: none !important; } }
 </style>

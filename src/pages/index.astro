@@ -3,14 +3,16 @@ import Layout from "@/layouts/Layout.astro"
 import Navbar from "@/components/Navbar.astro"
 import Footer from "@/components/Footer.astro"
 
-import About from "@/components/sections/About.astro"
-import Services from "@/components/sections/Services.astro"
-import Education from "@/components/sections/Education.astro"
-import Experience from "@/components/sections/Experience.astro"
 import Hero from "@/components/sections/Hero.astro"
+import Clients from "@/components/sections/Clients.astro"
+import Simple from "@/components/sections/Simple.astro"
+import Services from "@/components/sections/Services.astro"
+import About from "@/components/sections/About.astro"
+import Experience from "@/components/sections/Experience.astro"
 import Projects from "@/components/sections/Projects.astro"
-import Skills from "@/components/sections/Skills.astro"
-import WorkStyle from "@/components/sections/WorkStyle.astro"
+import Principles from "@/components/sections/Principles.astro"
+import Process from "@/components/sections/Process.astro"
+import Contact from "@/components/sections/Contact.astro"
 import KeyboardManager from "@/components/KeyboardManager.astro"
 import FloatingWhatsApp from "@/components/FloatingWhatsApp.astro"
 
@@ -23,39 +25,18 @@ const { name, label } = basics
 
   <main>
     <Hero />
-    <About />
+    <Clients />
+    <Simple />
     <Services />
+    <About />
     <Experience />
-    <Skills />
     <Projects />
-    <WorkStyle />
-    <Education />
+    <Principles />
+    <Process />
+    <Contact />
   </main>
 
   <Footer />
   <FloatingWhatsApp />
   <KeyboardManager />
 </Layout>
-
-<style>
-  main {
-    padding: 3.5rem 2rem 2rem;
-    margin: auto;
-    width: 100%;
-    max-width: 1200px;
-    position: relative;
-    z-index: 1;
-  }
-
-  @media (width >= 768px) {
-    main {
-      padding: 6rem 2rem 2rem;
-    }
-  }
-
-  @media (width >= 1024px) {
-    main {
-      padding: 6rem 4rem 2rem;
-    }
-  }
-</style>
