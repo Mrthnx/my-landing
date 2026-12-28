@@ -1,0 +1,933 @@
+{
+  "version": "2.28",
+  "children": [
+    {
+      "type": "page",
+      "id": "page",
+      "name": "Página 1",
+      "children": [
+        {
+          "type": "frame",
+          "id": "WA43F",
+          "x": 0,
+          "y": 0,
+          "name": "Logo proposals",
+          "width": 1400,
+          "height": 900,
+          "fill": "#FFFFFF",
+          "layout": "none",
+          "children": [
+            {
+              "type": "text",
+              "id": "Q8d5pV",
+              "x": 60,
+              "y": 40,
+              "name": "Logo & favicon — Mar",
+              "fill": "#0D1117",
+              "fontFamily": "Schibsted Grotesk",
+              "fontSize": 36,
+              "fontWeight": "700",
+              "content": "Logo & favicon — Marthin Lachira"
+            },
+            {
+              "type": "text",
+              "id": "Qi8uU",
+              "x": 60,
+              "y": 120,
+              "name": "Propuesta A · Monogr",
+              "fill": "#0D1117",
+              "fontFamily": "Schibsted Grotesk",
+              "fontSize": 22,
+              "fontWeight": "700",
+              "content": "Propuesta A · Monograma ML"
+            },
+            {
+              "type": "text",
+              "id": "E3riT",
+              "x": 60,
+              "y": 152,
+              "name": "La M y la L comparte",
+              "fill": "#5B6470",
+              "fontFamily": "Inter",
+              "fontSize": 14,
+              "fontWeight": "400",
+              "content": "La M y la L comparten el mismo trazo vertical; el pie de la L (naranja) es la marca."
+            },
+            {
+              "type": "text",
+              "id": "T5wWV2",
+              "x": 740,
+              "y": 120,
+              "name": "Propuesta B · “m” de",
+              "fill": "#0D1117",
+              "fontFamily": "Schibsted Grotesk",
+              "fontSize": 22,
+              "fontWeight": "700",
+              "content": "Propuesta B · “m” de flujo"
+            },
+            {
+              "type": "text",
+              "id": "Nq1CO",
+              "x": 740,
+              "y": 152,
+              "name": "Dos arcos = dos serv",
+              "fill": "#5B6470",
+              "fontFamily": "Inter",
+              "fontSize": 14,
+              "fontWeight": "400",
+              "content": "Dos arcos = dos servicios conectados; el punto naranja es el evento que sale del sistema."
+            },
+            {
+              "type": "frame",
+              "id": "NBTxD",
+              "x": 60,
+              "y": 200,
+              "name": "Mark A",
+              "width": 240,
+              "height": 240,
+              "fill": "#0D1117",
+              "cornerRadius": 52.8,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "path",
+                  "id": "IAElp",
+                  "x": 0,
+                  "y": 0,
+                  "name": "M stroke",
+                  "width": 240,
+                  "height": 240,
+                  "stroke": "#FFFFFF",
+                  "strokeWidth": 21.599999999999998,
+                  "fill": "#00000000",
+                  "geometry": "M20 82v-60l20 32 20-32v60",
+                  "viewBox": [
+                    0,
+                    0,
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "type": "path",
+                  "id": "H1baV",
+                  "x": 0,
+                  "y": 0,
+                  "name": "L foot",
+                  "width": 240,
+                  "height": 240,
+                  "stroke": "#FF4B1F",
+                  "strokeWidth": 21.599999999999998,
+                  "fill": "#00000000",
+                  "geometry": "M64.5 77.5h18.5",
+                  "viewBox": [
+                    0,
+                    0,
+                    100,
+                    100
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "bobiL",
+              "x": 340,
+              "y": 200,
+              "name": "Light bg",
+              "width": 300,
+              "height": 240,
+              "stroke": "#DADDE3",
+              "strokeWidth": 1,
+              "fill": "#F4F5F7",
+              "cornerRadius": 16,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "oHNci",
+                  "x": 24,
+                  "y": 24,
+                  "name": "Mark A",
+                  "width": 120,
+                  "height": 120,
+                  "fill": "#0D1117",
+                  "cornerRadius": 26.4,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "path",
+                      "id": "t0qEN4",
+                      "x": 0,
+                      "y": 0,
+                      "name": "M stroke",
+                      "width": 120,
+                      "height": 120,
+                      "stroke": "#FFFFFF",
+                      "strokeWidth": 10.799999999999999,
+                      "fill": "#00000000",
+                      "geometry": "M20 82v-60l20 32 20-32v60",
+                      "viewBox": [
+                        0,
+                        0,
+                        100,
+                        100
+                      ]
+                    },
+                    {
+                      "type": "path",
+                      "id": "JfsUs",
+                      "x": 0,
+                      "y": 0,
+                      "name": "L foot",
+                      "width": 120,
+                      "height": 120,
+                      "stroke": "#FF4B1F",
+                      "strokeWidth": 10.799999999999999,
+                      "fill": "#00000000",
+                      "geometry": "M64.5 77.5h18.5",
+                      "viewBox": [
+                        0,
+                        0,
+                        100,
+                        100
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "VWQtq",
+                  "x": 170,
+                  "y": 24,
+                  "name": "Mark A",
+                  "width": 80,
+                  "height": 80,
+                  "fill": "#0D1117",
+                  "cornerRadius": 17.6,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "path",
+                      "id": "J8x8T",
+                      "x": 0,
+                      "y": 0,
+                      "name": "M stroke",
+                      "width": 80,
+                      "height": 80,
+                      "stroke": "#FFFFFF",
+                      "strokeWidth": 7.2,
+                      "fill": "#00000000",
+                      "geometry": "M20 82v-60l20 32 20-32v60",
+                      "viewBox": [
+                        0,
+                        0,
+                        100,
+                        100
+                      ]
+                    },
+                    {
+                      "type": "path",
+                      "id": "n4mctr",
+                      "x": 0,
+                      "y": 0,
+                      "name": "L foot",
+                      "width": 80,
+                      "height": 80,
+                      "stroke": "#FF4B1F",
+                      "strokeWidth": 7.2,
+                      "fill": "#00000000",
+                      "geometry": "M64.5 77.5h18.5",
+                      "viewBox": [
+                        0,
+                        0,
+                        100,
+                        100
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "FugD1",
+                  "x": 170,
+                  "y": 120,
+                  "name": "Mark A",
+                  "width": 32,
+                  "height": 32,
+                  "fill": "#0D1117",
+                  "cornerRadius": 7.04,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "path",
+                      "id": "K7B6hZ",
+                      "x": 0,
+                      "y": 0,
+                      "name": "M stroke",
+                      "width": 32,
+                      "height": 32,
+                      "stroke": "#FFFFFF",
+                      "strokeWidth": 2.88,
+                      "fill": "#00000000",
+                      "geometry": "M20 82v-60l20 32 20-32v60",
+                      "viewBox": [
+                        0,
+                        0,
+                        100,
+                        100
+                      ]
+                    },
+                    {
+                      "type": "path",
+                      "id": "piogy",
+                      "x": 0,
+                      "y": 0,
+                      "name": "L foot",
+                      "width": 32,
+                      "height": 32,
+                      "stroke": "#FF4B1F",
+                      "strokeWidth": 2.88,
+                      "fill": "#00000000",
+                      "geometry": "M64.5 77.5h18.5",
+                      "viewBox": [
+                        0,
+                        0,
+                        100,
+                        100
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "RSdWv",
+                  "x": 214,
+                  "y": 128,
+                  "name": "Mark A",
+                  "width": 16,
+                  "height": 16,
+                  "fill": "#0D1117",
+                  "cornerRadius": 3.52,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "path",
+                      "id": "e6dH2H",
+                      "x": 0,
+                      "y": 0,
+                      "name": "M stroke",
+                      "width": 16,
+                      "height": 16,
+                      "stroke": "#FFFFFF",
+                      "strokeWidth": 1.44,
+                      "fill": "#00000000",
+                      "geometry": "M20 82v-60l20 32 20-32v60",
+                      "viewBox": [
+                        0,
+                        0,
+                        100,
+                        100
+                      ]
+                    },
+                    {
+                      "type": "path",
+                      "id": "WFkHe",
+                      "x": 0,
+                      "y": 0,
+                      "name": "L foot",
+                      "width": 16,
+                      "height": 16,
+                      "stroke": "#FF4B1F",
+                      "strokeWidth": 1.44,
+                      "fill": "#00000000",
+                      "geometry": "M64.5 77.5h18.5",
+                      "viewBox": [
+                        0,
+                        0,
+                        100,
+                        100
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "z9uBQ",
+                  "x": 24,
+                  "y": 170,
+                  "name": "120 · 80 · 32 · 16 p",
+                  "fill": "#5B6470",
+                  "fontFamily": "Geist Mono",
+                  "fontSize": 12,
+                  "fontWeight": "400",
+                  "content": "120 · 80 · 32 · 16 px"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "t3e94",
+              "x": 60,
+              "y": 480,
+              "name": "Navbar lockup",
+              "width": 580,
+              "height": 96,
+              "fill": "#0D1117",
+              "cornerRadius": 16,
+              "gap": 14,
+              "padding": [
+                0,
+                28
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "h7Y5U",
+                  "name": "Mark A",
+                  "width": 50,
+                  "height": 50,
+                  "fill": "#0D1117",
+                  "cornerRadius": 11,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "path",
+                      "id": "LxtTF",
+                      "x": 0,
+                      "y": 0,
+                      "name": "M stroke",
+                      "width": 50,
+                      "height": 50,
+                      "stroke": "#FFFFFF",
+                      "strokeWidth": 4.5,
+                      "fill": "#00000000",
+                      "geometry": "M20 82v-60l20 32 20-32v60",
+                      "viewBox": [
+                        0,
+                        0,
+                        100,
+                        100
+                      ]
+                    },
+                    {
+                      "type": "path",
+                      "id": "gVwSI",
+                      "x": 0,
+                      "y": 0,
+                      "name": "L foot",
+                      "width": 50,
+                      "height": 50,
+                      "stroke": "#FF4B1F",
+                      "strokeWidth": 4.5,
+                      "fill": "#00000000",
+                      "geometry": "M64.5 77.5h18.5",
+                      "viewBox": [
+                        0,
+                        0,
+                        100,
+                        100
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "fNeSd",
+                  "name": "marthin.lachira",
+                  "fill": "#FFFFFF",
+                  "fontFamily": "Schibsted Grotesk",
+                  "fontSize": 22,
+                  "fontWeight": "700",
+                  "content": "marthin.lachira"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "kZN3H",
+              "x": 60,
+              "y": 600,
+              "name": "Light lockup",
+              "width": 580,
+              "height": 96,
+              "stroke": "#DADDE3",
+              "strokeWidth": 1,
+              "fill": "#F4F5F7",
+              "cornerRadius": 16,
+              "gap": 14,
+              "padding": [
+                0,
+                28
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "MumZC",
+                  "name": "Mark A",
+                  "width": 50,
+                  "height": 50,
+                  "fill": "#0D1117",
+                  "cornerRadius": 11,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "path",
+                      "id": "ZEA8o",
+                      "x": 0,
+                      "y": 0,
+                      "name": "M stroke",
+                      "width": 50,
+                      "height": 50,
+                      "stroke": "#FFFFFF",
+                      "strokeWidth": 4.5,
+                      "fill": "#00000000",
+                      "geometry": "M20 82v-60l20 32 20-32v60",
+                      "viewBox": [
+                        0,
+                        0,
+                        100,
+                        100
+                      ]
+                    },
+                    {
+                      "type": "path",
+                      "id": "pCfD2",
+                      "x": 0,
+                      "y": 0,
+                      "name": "L foot",
+                      "width": 50,
+                      "height": 50,
+                      "stroke": "#FF4B1F",
+                      "strokeWidth": 4.5,
+                      "fill": "#00000000",
+                      "geometry": "M64.5 77.5h18.5",
+                      "viewBox": [
+                        0,
+                        0,
+                        100,
+                        100
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "D5jRR",
+                  "name": "marthin.lachira",
+                  "fill": "#0D1117",
+                  "fontFamily": "Schibsted Grotesk",
+                  "fontSize": 22,
+                  "fontWeight": "700",
+                  "content": "marthin.lachira"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "p0dqK",
+              "x": 740,
+              "y": 200,
+              "name": "Mark B",
+              "width": 240,
+              "height": 240,
+              "fill": "#FF4B1F",
+              "cornerRadius": 52.8,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "path",
+                  "id": "ZjUay",
+                  "x": 0,
+                  "y": 0,
+                  "name": "m arches",
+                  "width": 240,
+                  "height": 240,
+                  "stroke": "#FFFFFF",
+                  "strokeWidth": 21.599999999999998,
+                  "strokeLinecap": "round",
+                  "strokeLinejoin": "round",
+                  "fill": "#00000000",
+                  "geometry": "M18 76v-40m0 16a15 15 0 0 1 30 0v24m0-24a15 15 0 0 1 30 0v10",
+                  "viewBox": [
+                    0,
+                    0,
+                    100,
+                    100
+                  ]
+                },
+                {
+                  "type": "ellipse",
+                  "id": "X94Kcn",
+                  "x": 168,
+                  "y": 168,
+                  "name": "Event dot",
+                  "width": 38.4,
+                  "height": 38.4,
+                  "fill": "#0D1117"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "j7JeJP",
+              "x": 1020,
+              "y": 200,
+              "name": "Light bg",
+              "width": 300,
+              "height": 240,
+              "stroke": "#DADDE3",
+              "strokeWidth": 1,
+              "fill": "#F4F5F7",
+              "cornerRadius": 16,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "ctzQd",
+                  "x": 24,
+                  "y": 24,
+                  "name": "Mark B",
+                  "width": 120,
+                  "height": 120,
+                  "fill": "#FF4B1F",
+                  "cornerRadius": 26.4,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "path",
+                      "id": "LW0cJ",
+                      "x": 0,
+                      "y": 0,
+                      "name": "m arches",
+                      "width": 120,
+                      "height": 120,
+                      "stroke": "#FFFFFF",
+                      "strokeWidth": 10.799999999999999,
+                      "strokeLinecap": "round",
+                      "strokeLinejoin": "round",
+                      "fill": "#00000000",
+                      "geometry": "M18 76v-40m0 16a15 15 0 0 1 30 0v24m0-24a15 15 0 0 1 30 0v10",
+                      "viewBox": [
+                        0,
+                        0,
+                        100,
+                        100
+                      ]
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "HVt9C",
+                      "x": 84,
+                      "y": 84,
+                      "name": "Event dot",
+                      "width": 19.2,
+                      "height": 19.2,
+                      "fill": "#0D1117"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "zet0M",
+                  "x": 170,
+                  "y": 24,
+                  "name": "Mark B",
+                  "width": 80,
+                  "height": 80,
+                  "fill": "#FF4B1F",
+                  "cornerRadius": 17.6,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "path",
+                      "id": "O2Ddm",
+                      "x": 0,
+                      "y": 0,
+                      "name": "m arches",
+                      "width": 80,
+                      "height": 80,
+                      "stroke": "#FFFFFF",
+                      "strokeWidth": 7.2,
+                      "strokeLinecap": "round",
+                      "strokeLinejoin": "round",
+                      "fill": "#00000000",
+                      "geometry": "M18 76v-40m0 16a15 15 0 0 1 30 0v24m0-24a15 15 0 0 1 30 0v10",
+                      "viewBox": [
+                        0,
+                        0,
+                        100,
+                        100
+                      ]
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "mIshs",
+                      "x": 56,
+                      "y": 56,
+                      "name": "Event dot",
+                      "width": 12.8,
+                      "height": 12.8,
+                      "fill": "#0D1117"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "H97jmR",
+                  "x": 170,
+                  "y": 120,
+                  "name": "Mark B",
+                  "width": 32,
+                  "height": 32,
+                  "fill": "#FF4B1F",
+                  "cornerRadius": 7.04,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "path",
+                      "id": "R1FuZv",
+                      "x": 0,
+                      "y": 0,
+                      "name": "m arches",
+                      "width": 32,
+                      "height": 32,
+                      "stroke": "#FFFFFF",
+                      "strokeWidth": 2.88,
+                      "strokeLinecap": "round",
+                      "strokeLinejoin": "round",
+                      "fill": "#00000000",
+                      "geometry": "M18 76v-40m0 16a15 15 0 0 1 30 0v24m0-24a15 15 0 0 1 30 0v10",
+                      "viewBox": [
+                        0,
+                        0,
+                        100,
+                        100
+                      ]
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "W38Gh",
+                      "x": 22.400000000000002,
+                      "y": 22.400000000000002,
+                      "name": "Event dot",
+                      "width": 5.12,
+                      "height": 5.12,
+                      "fill": "#0D1117"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Au9NS",
+                  "x": 214,
+                  "y": 128,
+                  "name": "Mark B",
+                  "width": 16,
+                  "height": 16,
+                  "fill": "#FF4B1F",
+                  "cornerRadius": 3.52,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "path",
+                      "id": "U3WBT",
+                      "x": 0,
+                      "y": 0,
+                      "name": "m arches",
+                      "width": 16,
+                      "height": 16,
+                      "stroke": "#FFFFFF",
+                      "strokeWidth": 1.44,
+                      "strokeLinecap": "round",
+                      "strokeLinejoin": "round",
+                      "fill": "#00000000",
+                      "geometry": "M18 76v-40m0 16a15 15 0 0 1 30 0v24m0-24a15 15 0 0 1 30 0v10",
+                      "viewBox": [
+                        0,
+                        0,
+                        100,
+                        100
+                      ]
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "Ae5pO",
+                      "x": 11.200000000000001,
+                      "y": 11.200000000000001,
+                      "name": "Event dot",
+                      "width": 2.56,
+                      "height": 2.56,
+                      "fill": "#0D1117"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "TnIFn",
+                  "x": 24,
+                  "y": 170,
+                  "name": "120 · 80 · 32 · 16 p",
+                  "fill": "#5B6470",
+                  "fontFamily": "Geist Mono",
+                  "fontSize": 12,
+                  "fontWeight": "400",
+                  "content": "120 · 80 · 32 · 16 px"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "msoDS",
+              "x": 740,
+              "y": 480,
+              "name": "Navbar lockup",
+              "width": 580,
+              "height": 96,
+              "fill": "#0D1117",
+              "cornerRadius": 16,
+              "gap": 14,
+              "padding": [
+                0,
+                28
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "oX9k9",
+                  "name": "Mark B",
+                  "width": 50,
+                  "height": 50,
+                  "fill": "#FF4B1F",
+                  "cornerRadius": 11,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "path",
+                      "id": "s5EEAD",
+                      "x": 0,
+                      "y": 0,
+                      "name": "m arches",
+                      "width": 50,
+                      "height": 50,
+                      "stroke": "#FFFFFF",
+                      "strokeWidth": 4.5,
+                      "strokeLinecap": "round",
+                      "strokeLinejoin": "round",
+                      "fill": "#00000000",
+                      "geometry": "M18 76v-40m0 16a15 15 0 0 1 30 0v24m0-24a15 15 0 0 1 30 0v10",
+                      "viewBox": [
+                        0,
+                        0,
+                        100,
+                        100
+                      ]
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "wR4GW",
+                      "x": 35,
+                      "y": 35,
+                      "name": "Event dot",
+                      "width": 8,
+                      "height": 8,
+                      "fill": "#0D1117"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "lEKB3",
+                  "name": "marthin.lachira",
+                  "fill": "#FFFFFF",
+                  "fontFamily": "Schibsted Grotesk",
+                  "fontSize": 22,
+                  "fontWeight": "700",
+                  "content": "marthin.lachira"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "u1p0X",
+              "x": 740,
+              "y": 600,
+              "name": "Light lockup",
+              "width": 580,
+              "height": 96,
+              "stroke": "#DADDE3",
+              "strokeWidth": 1,
+              "fill": "#F4F5F7",
+              "cornerRadius": 16,
+              "gap": 14,
+              "padding": [
+                0,
+                28
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "CfS72",
+                  "name": "Mark B",
+                  "width": 50,
+                  "height": 50,
+                  "fill": "#FF4B1F",
+                  "cornerRadius": 11,
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "path",
+                      "id": "ES3Ty",
+                      "x": 0,
+                      "y": 0,
+                      "name": "m arches",
+                      "width": 50,
+                      "height": 50,
+                      "stroke": "#FFFFFF",
+                      "strokeWidth": 4.5,
+                      "strokeLinecap": "round",
+                      "strokeLinejoin": "round",
+                      "fill": "#00000000",
+                      "geometry": "M18 76v-40m0 16a15 15 0 0 1 30 0v24m0-24a15 15 0 0 1 30 0v10",
+                      "viewBox": [
+                        0,
+                        0,
+                        100,
+                        100
+                      ]
+                    },
+                    {
+                      "type": "ellipse",
+                      "id": "DCaSw",
+                      "x": 35,
+                      "y": 35,
+                      "name": "Event dot",
+                      "width": 8,
+                      "height": 8,
+                      "fill": "#0D1117"
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "ujBEO",
+                  "name": "marthin.lachira",
+                  "fill": "#0D1117",
+                  "fontFamily": "Schibsted Grotesk",
+                  "fontSize": 22,
+                  "fontWeight": "700",
+                  "content": "marthin.lachira"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "fileToken": "bc27236d-2ed7-407c-bd5c-80ce44b6aaf7"
+}

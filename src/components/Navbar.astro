@@ -1,6 +1,7 @@
 ---
 import { ArrowUpRight, Menu, X } from 'lucide-astro'
 import { basics } from "@cv"
+import Logo from "@/components/Logo.astro"
 
 const { phone } = basics
 const waNumber = phone.replace(/[^0-9]/g, '')
@@ -18,7 +19,7 @@ const NAV_ITEMS = [
 <header class="nav-header no-print" id="nav-header">
   <nav class="container nav" aria-label="Navegación principal">
     <a href="#top" class="nav-logo" aria-label="Ir al inicio">
-      <span class="logo-mark" aria-hidden="true"></span>
+      <Logo size={32} />
       <span class="logo-text">marthin.lachira</span>
     </a>
 
@@ -67,7 +68,6 @@ const NAV_ITEMS = [
   }
 
   .nav-logo { display: inline-flex; align-items: center; gap: 0.65rem; }
-  .logo-mark { width: 30px; height: 30px; border-radius: 8px; background: var(--acc); }
   .logo-text { font-family: var(--font-display); font-weight: 700; font-size: 1.125rem; color: #fff; letter-spacing: -0.01em; }
 
   .nav-links { display: flex; gap: 2.25rem; }
