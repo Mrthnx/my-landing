@@ -1,70 +1,135 @@
 ---
-import { BookOpen, Layers, Zap, ShieldCheck } from 'lucide-astro'
+import { BookOpen, Layers, Zap, ShieldCheck, Server, Database, Cloud, LayoutDashboard } from 'lucide-astro'
 import { skills } from "@cv"
+import TechBg from "@/components/TechBg.astro"
 
 const PRINCIPLES = [
-  { Icon: BookOpen, title: 'Código limpio', text: 'Código ordenado y fácil de leer, para que cualquier desarrollador pueda continuarlo mañana.' },
-  { Icon: Layers, title: 'Pensado para crecer', text: 'Diseño por partes independientes: si tu negocio crece o cambia, el sistema evoluciona sin rehacerse.' },
-  { Icon: Zap, title: 'Rápido bajo presión', text: 'Respuestas en milisegundos aunque haya muchos usuarios a la vez.' },
-  { Icon: ShieldCheck, title: 'Confiable en producción', text: 'Pruebas automáticas y monitoreo constante para detectar y resolver incidentes rápido.' },
-]
+  { Icon: BookOpen, bg: 'code', title: 'Código limpio', text: 'Código ordenado y fácil de leer, para que cualquier desarrollador pueda continuarlo mañana.' },
+  { Icon: Layers, bg: 'network', title: 'Pensado para crecer', text: 'Diseño por partes independientes: si tu negocio crece o cambia, el sistema evoluciona sin rehacerse.' },
+  { Icon: Zap, bg: 'flow', title: 'Rápido bajo presión', text: 'Respuestas en milisegundos aunque haya muchos usuarios a la vez.' },
+  { Icon: ShieldCheck, bg: 'pulse', title: 'Confiable en producción', text: 'Pruebas automáticas y monitoreo constante para detectar y resolver incidentes rápido.' },
+] as const
 
-const STACK = skills.map((s: { name: string }) => s.name).slice(0, 20)
+// Only skills that exist in cv.json are shown; the grouping is presentation.
+const known = new Set(skills.map((s: { name: string }) => s.name))
+const GROUPS = [
+  { Icon: Server, label: 'Backend', items: ['Node.js', 'TypeScript', 'Go', 'NestJS', 'Express', 'Fastify', 'Java', 'Spring Boot'] },
+  { Icon: Database, label: 'Datos & mensajería', items: ['PostgreSQL', 'MongoDB', 'MySQL', 'Redis', 'Apache Kafka', 'GraphQL'] },
+  { Icon: Cloud, label: 'Cloud & DevOps', items: ['AWS', 'Docker', 'Kubernetes', 'Jenkins'] },
+  { Icon: LayoutDashboard, label: 'Frontend & calidad', items: ['Angular', 'Jest'] },
+].map((g) => ({ ...g, items: g.items.filter((name) => known.has(name)) }))
 ---
 
 <section class="sec sec--white" id="principles">
   <div class="container">
-    <header class="sec-head">
-      <div>
-        <p class="eyebrow">06 / Lo que puedes esperar</p>
-        <h2 class="sec-title">Qué puedes esperar al trabajar conmigo</h2>
-      </div>
-      <p class="sec-lead">Cuatro principios que aplico en cada proyecto, sea un sistema crítico o una landing page.</p>
-    </header>
+    <div class="split">
+      <header class="intro" data-io>
+        <p class="eyebrow rv">06 / Lo que puedes esperar</p>
+        <h2 class="sec-title rv" style="--i:1">Qué puedes esperar al trabajar conmigo</h2>
+        <p class="sec-lead rv" style="--i:2">Cuatro principios que aplico en cada proyecto, sea un sistema crítico o una landing page.</p>
+      </header>
 
-    <div class="grid">
-      {PRINCIPLES.map(({ Icon, title, text }, i) => (
-        <article class="card">
-          <div class="card-top">
-            <Icon size={26} aria-hidden="true" />
-            <span class="num">{String(i + 1).padStart(2, '0')}</span>
-          </div>
-          <h3>{title}</h3>
-          <p>{text}</p>
-        </article>
-      ))}
+      <div class="grid" data-io>
+        {PRINCIPLES.map(({ Icon, bg, title, text }, i) => (
+          <article class="card rv lift" style={`--i:${i}`}>
+            <TechBg kind={bg} tone="light" fade="tr" strength={0.34} y="22%" />
+            <div class="card-top">
+              <Icon size={26} aria-hidden="true" />
+              <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            </div>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </article>
+        ))}
+      </div>
     </div>
 
-    <div class="stack">
-      <p class="stack-label">Stack principal</p>
-      <ul class="stack-list">
-        {STACK.map((name: string) => <li class="tag stack-tag">{name}</li>)}
-      </ul>
+    <div class="stack" data-io>
+      <TechBg kind="grid" tone="dark" fade="none" strength={0.45} />
+      <p class="stack-label rv">Stack principal</p>
+      <div class="groups">
+        {GROUPS.map(({ Icon, label, items }, i) => (
+          <section class="group rv" style={`--i:${i + 1}`}>
+            <header>
+              <span class="tile"><Icon size={18} aria-hidden="true" /></span>
+              <h3>{label}</h3>
+            </header>
+            <ul>
+              {items.map((name, k) => <li class="chip" style={`--k:${k}`}>{name}</li>)}
+            </ul>
+          </section>
+        ))}
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; }
+  .split { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); }
+  .intro { display: flex; flex-direction: column; gap: 1.5rem; }
+  .intro .eyebrow { margin-bottom: -0.5rem; }
+  .intro .sec-title { font-size: clamp(2rem, 3.6vw, 2.75rem); line-height: 1.08; }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
   .card {
+    position: relative;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     gap: 0.875rem;
-    min-height: 230px;
+    min-height: 216px;
     padding: 1.75rem;
     border-radius: 1.25rem;
     background: var(--bg);
   }
+  .card-top, .card h3, .card p { position: relative; }
   .card-top { display: flex; align-items: center; justify-content: space-between; color: var(--acc); }
   .num { font-family: var(--font-mono); font-size: 0.8125rem; color: #9AA1AC; }
-  h3 { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; margin-top: 0.5rem; }
-  p { font-size: 0.9375rem; line-height: 1.55; }
+  .card h3 { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; margin-top: 0.5rem; }
+  .card p { font-size: 0.9375rem; line-height: 1.55; max-width: 280px; }
+  .card :global(.techbg) { transition: opacity 0.18s var(--ease-out); }
+  .card-top :global(svg) { transition: rotate 0.18s var(--ease-out), scale 0.18s var(--ease-out); }
+  @media (hover: hover) {
+    .card:hover :global(.techbg) { opacity: 0.6; }
+    .card:hover .card-top :global(svg) { rotate: -8deg; scale: 1.15; }
+  }
 
-  .stack { margin-top: 3rem; }
-  .stack-label { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1rem; }
-  .stack-list { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-  .stack-tag { padding: 0.5rem 0.9rem; font-size: 0.8125rem; }
+  /* ── Stack panel ────────────────────────────────────────── */
+  .stack {
+    position: relative; overflow: hidden;
+    margin-top: 3rem; padding: 2.25rem;
+    border-radius: 1.5rem; background: var(--ink);
+  }
+  .stack-label { position: relative; font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); margin-bottom: 1.5rem; }
+  .groups { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .group { padding: 1.375rem; border-radius: 1.125rem; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.12); backdrop-filter: blur(2px); }
+  .group header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+  .tile { width: 36px; height: 36px; border-radius: 0.625rem; background: var(--acc); color: #fff; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .group h3 { font-family: var(--font-mono); font-size: 0.75rem; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(255, 255, 255, 0.8); line-height: 1.3; }
+  .group ul { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chip {
+    padding: 0.45rem 0.8rem; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.18);
+    font-family: var(--font-mono); font-size: 0.8125rem; color: rgba(255, 255, 255, 0.85);
+    transition: translate 0.18s var(--ease-out), border-color 0.18s var(--ease-out), background 0.18s var(--ease-out);
+  }
+  @media (hover: hover) {
+    .chip:hover { translate: 0 -2px; border-color: var(--acc); background: rgba(255, 75, 31, 0.16); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    /* A highlight sweeps through the chips of each group. */
+    .chip { animation: chip 6s var(--ease-in-out) infinite; animation-delay: calc(var(--k) * 0.35s); }
+  }
+  @keyframes chip { 0%, 12%, 100% { border-color: rgba(255, 255, 255, 0.18); color: rgba(255, 255, 255, 0.85); } 6% { border-color: var(--acc); color: #fff; } }
 
-  @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } .card { min-height: 0; } }
+  @media (max-width: 1100px) {
+    .split { grid-template-columns: 1fr; }
+    .groups { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    .card { min-height: 0; }
+    .groups { grid-template-columns: 1fr; }
+    .stack { padding: 1.5rem; }
+  }
 </style>

@@ -1,15 +1,28 @@
 ---
 import { basics } from "@cv"
-import { MessageCircle, Rocket, Wrench, CreditCard, LayoutTemplate } from 'lucide-astro'
+import {
+  MessageCircle, Rocket, Wrench, CreditCard, LayoutTemplate,
+  Search, ClipboardList, FileText, CalendarCheck,
+} from 'lucide-astro'
+import TechBg from "@/components/TechBg.astro"
 
 const { image, phone } = basics
 const waNumber = phone.replace(/[^0-9]/g, '')
 const waHref = `https://wa.me/${waNumber}?text=${encodeURIComponent('Hola Marthin, vi tu landing y quiero conversar sobre un proyecto.')}`
 
 const STATS = [
-  { value: '7+', label: 'años de experiencia' },
-  { value: '5', label: 'países con facturación electrónica' },
-  { value: '2', label: 'productos propios en producción' },
+  { value: 7, suffix: '+', label: 'años de experiencia' },
+  { value: 5, suffix: '', label: 'países con facturación electrónica' },
+  { value: 2, suffix: '', label: 'productos propios en producción' },
+]
+
+const FLOW = [
+  { Icon: MessageCircle, title: 'Primera reunión', text: 'Conversamos sin compromiso, por WhatsApp o videollamada.' },
+  { Icon: Search, title: 'Conozco tu problema', text: 'Qué te está frenando hoy y qué quieres lograr.' },
+  { Icon: ClipboardList, title: 'Veo cómo funciona hoy', text: 'Reviso tu sistema, tus procesos y tus herramientas.' },
+  { Icon: FileText, title: 'Propuesta de valor', text: 'Qué haré, en qué orden, en cuánto tiempo y cuánto cuesta.' },
+  { Icon: CalendarCheck, title: 'Reuniones periódicas', text: 'Ves avances reales y decides en cada etapa.' },
+  { Icon: Rocket, title: 'Puesta en marcha', text: 'Lo publico, lo dejo funcionando y documentado.' },
 ]
 
 const HIRE = [
@@ -21,48 +34,76 @@ const HIRE = [
 ---
 
 <section class="hero" id="top">
+  <TechBg kind="grid" tone="dark" fade="bottom" strength={0.42} />
   <div class="glow" aria-hidden="true"></div>
-  <div class="ring ring--1" aria-hidden="true"></div>
-  <div class="ring ring--2" aria-hidden="true"></div>
 
   <div class="container hero-inner">
-    <div class="intro">
-      <img class="avatar" src={image} alt="Marthin Lachira" width="40" height="40" />
-      <div class="intro-text">
-        <span class="intro-name">Marthin Lachira · Senior Backend Developer</span>
-        <span class="intro-status"><span class="dot" aria-hidden="true"></span>Disponible para nuevos proyectos</span>
+    <div class="hero-main">
+      <div class="hero-copy" data-io>
+        <div class="intro rv" style="--i:0">
+          <img class="avatar" src={image} alt="Marthin Lachira" width="40" height="40" />
+          <div class="intro-text">
+            <span class="intro-name">Marthin Lachira · Senior Backend Developer</span>
+            <span class="intro-status"><span class="dot" aria-hidden="true"></span>Disponible para nuevos proyectos</span>
+          </div>
+        </div>
+
+        <h1 class="rv" style="--i:1">Hago que el software de tu negocio funcione y crezca.</h1>
+
+        <p class="lead rv" style="--i:2">
+          Desarrollador backend senior con 7+ años construyendo sistemas para empresas como Rappi, Culqi y FEMSA.
+          Te ayudo a lanzar tu producto, conectar pagos y facturación, y a que tu sistema aguante cuando el negocio crece.
+          Hablas directo conmigo, sin intermediarios.
+        </p>
+
+        <div class="cta-row rv" style="--i:3">
+          <a class="btn btn--acc" href={waHref} target="_blank" rel="noopener noreferrer">
+            <MessageCircle size={19} aria-hidden="true" />
+            Hablemos de tu proyecto
+          </a>
+          <a class="btn btn--line" href="#services">Ver servicios</a>
+        </div>
+
+        <dl class="stats rv" style="--i:4">
+          {STATS.map(({ value, suffix, label }) => (
+            <div class="stat">
+              <dt><span data-count={value}>{value}</span>{suffix}</dt>
+              <dd>{label}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <div class="flow" data-io data-loop>
+        <div class="flow-bar">
+          <span class="flow-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <h2 class="flow-title">así trabajamos juntos</h2>
+          <span class="flow-pill"><i aria-hidden="true"></i>6 pasos</span>
+        </div>
+        <div class="flow-body">
+        <span class="rail" aria-hidden="true"><span class="rail-pulse"></span></span>
+        <ol class="flow-steps">
+          {FLOW.map(({ Icon, title, text }, i) => (
+            <li class:list={['fstep rv', i === FLOW.length - 1 && 'fstep--last']} style={`--i:${i}`}>
+              <span class="fnum" aria-hidden="true">{i + 1}</span>
+              <div class="fcard">
+                <span class="ftile"><Icon size={19} aria-hidden="true" /></span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ol>
+        </div>
       </div>
     </div>
 
-    <h1>Hago que el software de tu negocio funcione y crezca.</h1>
-
-    <p class="lead">
-      Desarrollador backend senior con 7+ años construyendo sistemas para empresas como Rappi, Culqi y FEMSA.
-      Te ayudo a lanzar tu producto, conectar pagos y facturación, y a que tu sistema aguante cuando el negocio crece.
-      Hablas directo conmigo, sin intermediarios.
-    </p>
-
-    <div class="cta-row">
-      <a class="btn btn--acc" href={waHref} target="_blank" rel="noopener noreferrer">
-        <MessageCircle size={19} aria-hidden="true" />
-        Hablemos de tu proyecto
-      </a>
-      <a class="btn btn--line" href="#services">Ver servicios</a>
-    </div>
-
-    <dl class="stats">
-      {STATS.map(({ value, label }) => (
-        <div class="stat">
-          <dt>{value}</dt>
-          <dd>{label}</dd>
-        </div>
-      ))}
-    </dl>
-
     <p class="hire-label">Puedes contratarme para</p>
-    <ul class="hire">
-      {HIRE.map(({ Icon, text }) => (
-        <li class="hire-card">
+    <ul class="hire" data-io>
+      {HIRE.map(({ Icon, text }, i) => (
+        <li class="hire-card rv lift" style={`--i:${i}`}>
           <Icon size={24} aria-hidden="true" />
           <span>{text}</span>
         </li>
@@ -77,38 +118,24 @@ const HIRE = [
     overflow: hidden;
     background: var(--ink);
     color: #fff;
-    padding-block: clamp(3.5rem, 7vw, 5.5rem) clamp(3rem, 6vw, 5rem);
+    padding-block: clamp(3rem, 6vw, 4.5rem) clamp(3rem, 6vw, 5rem);
   }
 
   .glow {
     position: absolute;
-    top: -260px;
-    left: 50%;
-    width: 640px;
-    height: 640px;
-    transform: translateX(-50%);
-    background: radial-gradient(closest-side, rgba(255, 75, 31, 0.35), rgba(255, 75, 31, 0));
+    top: -300px;
+    right: -120px;
+    width: 860px;
+    height: 860px;
+    background: radial-gradient(closest-side, rgba(255, 75, 31, 0.34), rgba(255, 75, 31, 0));
     pointer-events: none;
+    animation: glow 9s var(--ease-in-out) infinite alternate;
   }
-  .ring {
-    position: absolute;
-    width: 520px;
-    height: 520px;
-    border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.08);
-    pointer-events: none;
-  }
-  .ring--1 { left: -160px; top: 260px; }
-  .ring--2 { right: -160px; top: -120px; }
+  @keyframes glow { to { transform: translate(-60px, 40px) scale(1.08); opacity: 0.75; } }
 
-  .hero-inner {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 2rem;
-  }
+  .hero-inner { position: relative; display: flex; flex-direction: column; gap: 2.25rem; }
+  .hero-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 580px); gap: clamp(2rem, 4vw, 3.5rem); align-items: center; }
+  .hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 1.75rem; }
 
   .intro {
     display: inline-flex;
@@ -118,49 +145,117 @@ const HIRE = [
     border-radius: 999px;
     background: rgba(255, 255, 255, 0.07);
     border: 1px solid rgba(255, 255, 255, 0.15);
-    text-align: left;
   }
   .avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
   .intro-text { display: flex; flex-direction: column; gap: 1px; }
   .intro-name { font-size: 0.875rem; font-weight: 600; }
   .intro-status { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.75rem; color: rgba(255, 255, 255, 0.65); }
-  .dot { width: 7px; height: 7px; border-radius: 50%; background: #2FD16B; }
+  .dot { position: relative; width: 7px; height: 7px; border-radius: 50%; background: #2FD16B; }
+  .dot::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: #2FD16B; animation: ping 2.4s var(--ease-out) infinite; }
+  @keyframes ping { to { transform: scale(3.2); opacity: 0; } }
 
   h1 {
     color: #fff;
-    font-size: clamp(2.5rem, 7vw, 5.25rem);
+    font-size: clamp(2.5rem, 5.2vw, 4.125rem);
     font-weight: 700;
-    letter-spacing: -0.04em;
-    line-height: 1;
-    max-width: 1040px;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
     text-wrap: balance;
   }
 
-  .lead {
-    max-width: 760px;
-    color: rgba(255, 255, 255, 0.7);
-    font-size: clamp(1rem, 1.6vw, 1.1875rem);
-    line-height: 1.55;
-  }
+  .lead { color: rgba(255, 255, 255, 0.7); font-size: clamp(1rem, 1.4vw, 1.125rem); line-height: 1.55; max-width: 620px; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 
-  .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; }
-
-  .stats { display: flex; margin: 0; padding-top: 1rem; }
-  .stat { padding-inline: clamp(1.25rem, 4vw, 3.5rem); text-align: center; }
+  .stats { display: flex; margin: 0; padding-top: 0.5rem; }
+  .stat { padding-inline: clamp(1rem, 2.4vw, 2.25rem); }
+  .stat:first-child { padding-left: 0; }
   .stat + .stat { border-left: 1px solid rgba(255, 255, 255, 0.15); }
-  dt { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 2.5rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
-  dd { margin: 0.25rem auto 0; max-width: 190px; font-size: 0.8125rem; color: rgba(255, 255, 255, 0.6); }
+  dt { font-family: var(--font-display); font-size: clamp(2rem, 3.4vw, 2.5rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  dd { margin: 0.25rem 0 0; max-width: 160px; font-size: 0.8125rem; color: rgba(255, 255, 255, 0.6); }
 
+  /* ── Workflow panel ─────────────────────────────────────── */
+  .flow {
+    --cycle: 7.2s;
+    position: relative;
+    border-radius: 1.5rem;
+    background: rgba(15, 20, 28, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+  }
+  .flow-bar {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.8rem 1.1rem;
+    background: rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .flow-dots { display: inline-flex; gap: 7px; }
+  .flow-dots i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.25); }
+  .flow-dots i:first-child { background: var(--acc); }
+  .flow-title { margin-right: auto; font-family: var(--font-mono); font-size: 0.75rem; font-weight: 400; letter-spacing: 0; color: rgba(255, 255, 255, 0.6); }
+  .flow-pill {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    padding: 0.3rem 0.6rem; border-radius: 999px;
+    background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.35);
+    font-family: var(--font-mono); font-size: 0.625rem; letter-spacing: 0.1em; text-transform: uppercase; color: #86EFAC;
+  }
+  .flow-pill i { width: 7px; height: 7px; border-radius: 50%; background: #22C55E; }
+
+  .flow-body { position: relative; }
+  .flow-steps { display: flex; flex-direction: column; gap: 0.875rem; padding: 1.25rem 1.5rem 1.5rem 1.875rem; }
+  .rail { position: absolute; left: calc(1.875rem + 13px); top: calc(1.25rem + 32px); bottom: calc(1.5rem + 32px); width: 2px; background: rgba(255, 255, 255, 0.18); }
+  .rail-pulse {
+    position: absolute; left: 50%; top: 0; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%;
+    background: var(--acc); box-shadow: 0 0 0 5px rgba(255, 75, 31, 0.22), 0 0 18px 4px rgba(255, 75, 31, 0.55);
+    animation: rail var(--cycle) linear infinite;
+  }
+  @keyframes rail { from { top: 0; } to { top: 100%; } }
+
+  .fstep { position: relative; display: flex; align-items: center; gap: 1.25rem; }
+  .fnum {
+    position: relative; z-index: 1; flex-shrink: 0;
+    width: 28px; height: 28px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: #151B24; border: 1.5px solid rgba(255, 255, 255, 0.25);
+    font-family: var(--font-mono); font-size: 0.75rem; font-weight: 600; color: #fff;
+    animation: fnum var(--cycle) linear infinite; animation-delay: calc(var(--i) * var(--cycle) / 5);
+  }
+  .fcard {
+    flex: 1; min-width: 0;
+    display: flex; align-items: center; gap: 0.875rem;
+    min-height: 64px; padding: 0.7rem 0.875rem;
+    border-radius: 0.875rem; background: #151B24; border: 1px solid rgba(255, 255, 255, 0.14);
+    animation: fcard var(--cycle) linear infinite; animation-delay: calc(var(--i) * var(--cycle) / 5);
+  }
+  .ftile {
+    flex-shrink: 0; width: 38px; height: 38px; border-radius: 0.625rem;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: rgba(255, 255, 255, 0.08); color: #fff;
+    animation: ftile var(--cycle) linear infinite; animation-delay: calc(var(--i) * var(--cycle) / 5);
+  }
+  .fcard h3 { color: #fff; font-size: 1rem; font-weight: 700; letter-spacing: -0.012em; line-height: 1.2; }
+  .fcard p { margin-top: 0.15rem; color: rgba(255, 255, 255, 0.65); font-size: 0.8125rem; line-height: 1.35; }
+
+  /* The step lights up as the pulse on the rail reaches it. */
+  @keyframes fnum { 0%, 9% { background: var(--acc); border-color: var(--acc); } 20%, 100% { background: #151B24; border-color: rgba(255, 255, 255, 0.25); } }
+  @keyframes fcard { 0%, 9% { border-color: rgba(255, 75, 31, 0.7); background: #2A1610; } 20%, 100% { border-color: rgba(255, 255, 255, 0.14); background: #151B24; } }
+  @keyframes ftile { 0%, 9% { background: var(--acc); transform: scale(1.08); } 20%, 100% { background: rgba(255, 255, 255, 0.08); transform: none; } }
+
+  .fstep--last .fnum { background: var(--acc); border-color: var(--acc); animation: none; }
+  .fstep--last .fcard { background: #2A1610; border-color: rgba(255, 75, 31, 0.55); animation: none; }
+  .fstep--last .ftile { background: var(--acc); animation: launch var(--cycle) var(--ease-out) infinite; }
+  @keyframes launch { 0%, 88%, 100% { transform: none; } 94% { transform: translate(3px, -3px) scale(1.12); } }
+
+  /* ── Hire cards ─────────────────────────────────────────── */
   .hire-label {
-    margin-top: 1rem;
+    text-align: center;
     font-family: var(--font-mono);
     font-size: 0.75rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
     color: rgba(255, 255, 255, 0.5);
   }
-
-  .hire { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: -0.5rem; }
+  .hire { width: 100%; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: -0.75rem; }
   .hire-card {
     min-height: 132px;
     display: flex;
@@ -168,7 +263,6 @@ const HIRE = [
     justify-content: space-between;
     gap: 1.25rem;
     padding: 1.375rem;
-    text-align: left;
     border-radius: 1.125rem;
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.15);
@@ -176,17 +270,28 @@ const HIRE = [
     line-height: 1.3;
     color: #fff;
   }
-  .hire-card :global(svg) { color: var(--acc); }
+  .hire-card :global(svg) { color: var(--acc); transition: rotate 0.18s var(--ease-out), scale 0.18s var(--ease-out); }
+  @media (hover: hover) {
+    .hire-card:hover { border-color: rgba(255, 75, 31, 0.6); }
+    .hire-card:hover :global(svg) { rotate: -8deg; scale: 1.12; }
+  }
 
+  @media (max-width: 1080px) {
+    .hero-main { grid-template-columns: 1fr; }
+  }
   @media (max-width: 900px) {
     .hire { grid-template-columns: repeat(2, 1fr); }
   }
   @media (max-width: 600px) {
     .stats { flex-direction: column; gap: 1.25rem; }
+    .stat { padding-inline: 0; }
     .stat + .stat { border-left: 0; }
     .intro-name { font-size: 0.8125rem; }
     .hire { grid-template-columns: 1fr; }
     .hire-card { min-height: 0; flex-direction: row; align-items: center; justify-content: flex-start; }
     .cta-row .btn { width: 100%; }
+    .flow-steps { padding: 1rem 1rem 1.25rem 1.125rem; }
+    .rail { left: calc(1.125rem + 13px); top: calc(1rem + 32px); bottom: calc(1.25rem + 32px); }
+    .fstep { gap: 0.75rem; }
   }
 </style>

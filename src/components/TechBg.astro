@@ -1,0 +1,244 @@
+---
+/**
+ * Decorative animated background, one visual per topic.
+ * The parent must be `position: relative; overflow: hidden`.
+ * Colours come from the tone; loops pause off screen through `data-loop`.
+ */
+type Kind = 'grid' | 'network' | 'code' | 'ledger' | 'dots' | 'wire' | 'pulse' | 'flow'
+
+interface Props {
+  kind: Kind
+  tone?: 'dark' | 'light' | 'acc' | 'soft'
+  fade?: 'tr' | 'right' | 'bottom' | 'none'
+  strength?: number
+  y?: string
+}
+
+const { kind, tone = 'light', fade = 'tr', strength = 0.35, y = '50%' } = Astro.props
+
+// Deterministic pseudo-random so the markup is stable between builds.
+let seed = kind.length * 7919
+const rnd = () => {
+  seed = (seed * 1664525 + 1013904223) % 4294967296
+  return seed / 4294967296
+}
+
+// network
+const COLS = 7
+const ROWS = 7
+const nodes = Array.from({ length: COLS * ROWS }, (_, i) => {
+  const c = i % COLS
+  const r = Math.floor(i / COLS)
+  return { c, r, x: 30 + c * 58 + (rnd() - 0.5) * 30, y: 28 + r * 60 + (rnd() - 0.5) * 30, hot: rnd() > 0.8, d: rnd() * 3 }
+})
+const edges: { a: number; b: number; live: boolean }[] = []
+nodes.forEach((n, i) => {
+  if (n.c < COLS - 1 && rnd() > 0.3) edges.push({ a: i, b: i + 1, live: rnd() > 0.6 })
+  if (n.r < ROWS - 1 && rnd() > 0.45) edges.push({ a: i, b: i + COLS, live: rnd() > 0.6 })
+})
+
+// code + ledger
+const codeRows = Array.from({ length: 9 }, () => ({
+  indent: Math.floor(rnd() * 3) * 16,
+  bars: Array.from({ length: 1 + Math.floor(rnd() * 3) }, () => 18 + Math.floor(rnd() * 54)),
+  hot: rnd() > 0.6,
+}))
+const ledgerRows = Array.from({ length: 10 }, () => ({
+  a: 30 + Math.floor(rnd() * 70),
+  b: 14 + Math.floor(rnd() * 30),
+  hot: rnd() > 0.55,
+}))
+
+// dots
+const DC = 16
+const DR = 9
+const dots = Array.from({ length: DC * DR }, (_, i) => {
+  const c = i % DC
+  const r = Math.floor(i / DC)
+  return { x: 8 + c * 16, y: 8 + r * 16, d: Math.hypot(DC - c, r) * 0.11 }
+})
+
+// grid packets
+const vPackets = [1, 3, 4, 6, 9, 11, 14, 17].map((col, i) => ({ col, dur: 5 + rnd() * 6, delay: -rnd() * 10, i }))
+const hPackets = [2, 5, 8].map((row) => ({ row, dur: 8 + rnd() * 6, delay: -rnd() * 10 }))
+
+const beat = 'M0 40 H70 L78 6 L86 62 L94 40 H150 L162 32 L174 40 H240'
+const pulsePath = [0, 240, 480, 720].map((dx) => beat.replace(/M0/, `M${dx}`).replace(/H(\d+)/g, (_, n) => `H${Number(n) + dx}`).replace(/L(\d+)/g, (_, n) => `L${Number(n) + dx}`)).join(' ')
+---
+
+<div
+  class:list={['techbg', `techbg--${kind}`, `tone--${tone}`, `fade--${fade}`]}
+  style={`--tb-strength:${strength};--tb-y:${y}`}
+  aria-hidden="true"
+  data-loop
+>
+  {kind === 'grid' && (
+    <div class="grid">
+      {vPackets.map((p) => <span class="vp" style={`left:${p.col * 72}px;animation-duration:${p.dur.toFixed(1)}s;animation-delay:${p.delay.toFixed(1)}s`} />)}
+      {hPackets.map((p) => <span class="hp" style={`top:${p.row * 72}px;animation-duration:${p.dur.toFixed(1)}s;animation-delay:${p.delay.toFixed(1)}s`} />)}
+    </div>
+  )}
+
+  {kind === 'network' && (
+    <svg class="network" viewBox="0 0 400 440" preserveAspectRatio="xMaxYMid slice">
+      {edges.map((e) => (
+        <line class:list={['edge', e.live && 'edge--live']} x1={nodes[e.a].x.toFixed(1)} y1={nodes[e.a].y.toFixed(1)} x2={nodes[e.b].x.toFixed(1)} y2={nodes[e.b].y.toFixed(1)} />
+      ))}
+      {nodes.map((n) => (
+        <circle class:list={['node', n.hot && 'node--hot']} cx={n.x.toFixed(1)} cy={n.y.toFixed(1)} r="2.6" style={`animation-delay:${(-n.d).toFixed(2)}s`} />
+      ))}
+    </svg>
+  )}
+
+  {kind === 'code' && (
+    <div class="code">
+      {codeRows.map((row, i) => (
+        <div class="code-row" style={`margin-left:${row.indent}px;animation-delay:${(i * 0.32).toFixed(2)}s`}>
+          {row.bars.map((w, j) => <i class:list={[j === 0 && row.hot && 'hot']} style={`width:${w}px`} />)}
+        </div>
+      ))}
+      <span class="caret" />
+    </div>
+  )}
+
+  {kind === 'ledger' && (
+    <div class="ledger">
+      <div class="ledger-track">
+        {[...ledgerRows, ...ledgerRows].map((row) => (
+          <div class="ledger-row">
+            <i style={`width:${row.b}px`} />
+            <i style={`width:${row.a}px`} />
+            <i class:list={['pill', row.hot && 'hot']} />
+          </div>
+        ))}
+      </div>
+    </div>
+  )}
+
+  {kind === 'dots' && (
+    <svg class="dots" viewBox={`0 0 ${DC * 16} ${DR * 16}`} preserveAspectRatio="xMaxYMin slice">
+      {dots.map((d) => <circle cx={d.x} cy={d.y} r="1.7" style={`animation-delay:${d.d.toFixed(2)}s`} />)}
+    </svg>
+  )}
+
+  {kind === 'wire' && (
+    <svg class="wire" viewBox="0 0 250 160" preserveAspectRatio="xMaxYMid meet">
+      <rect class="w" style="--w:0" x="1" y="1" width="248" height="158" rx="10" />
+      <line class="w" style="--w:1" x1="1" y1="26" x2="249" y2="26" />
+      <circle class="wd" cx="210" cy="13" r="2.6" /><circle class="wd" cx="222" cy="13" r="2.6" /><circle class="wd" cx="234" cy="13" r="2.6" />
+      <rect class="w" style="--w:2" x="132" y="40" width="96" height="28" rx="5" />
+      <line class="w" style="--w:3" x1="130" y1="80" x2="232" y2="80" />
+      <line class="w" style="--w:4" x1="152" y1="90" x2="232" y2="90" />
+      <rect class="w" style="--w:5" x="54" y="108" width="52" height="36" rx="5" />
+      <rect class="w" style="--w:6" x="116" y="108" width="52" height="36" rx="5" />
+      <rect class="w" style="--w:7" x="178" y="108" width="52" height="36" rx="5" />
+      <circle class="cursor" cx="80" cy="126" r="4" />
+    </svg>
+  )}
+
+  {kind === 'pulse' && (
+    <svg class="pulse" viewBox="0 0 960 80" preserveAspectRatio="xMaxYMid slice">
+      <path class="pulse-base" d={pulsePath} />
+      <path class="pulse-run" d={pulsePath} pathLength="1" />
+    </svg>
+  )}
+
+  {kind === 'flow' && <div class="flow" />}
+</div>
+
+<style>
+  .techbg {
+    --tb-ink: #0D1117;
+    --tb-acc: #FF4B1F;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--tb-strength);
+    overflow: hidden;
+  }
+  .tone--dark { --tb-ink: #FFFFFF; }
+  .tone--acc { --tb-ink: #FFFFFF; --tb-acc: #FFFFFF; }
+  .tone--soft { --tb-ink: #FF4B1F; }
+
+  .fade--tr { -webkit-mask-image: radial-gradient(circle at 100% 0, #000 20%, transparent 72%); mask-image: radial-gradient(circle at 100% 0, #000 20%, transparent 72%); }
+  .fade--right { -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000 75%); mask-image: linear-gradient(90deg, transparent 30%, #000 75%); }
+  .fade--bottom { -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent); mask-image: linear-gradient(180deg, #000 40%, transparent); }
+
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+  /* grid: data lines with packets travelling along them */
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--tb-ink) 16%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--tb-ink) 16%, transparent) 1px, transparent 1px);
+    background-size: 72px 72px;
+  }
+  .vp, .hp { position: absolute; background: linear-gradient(var(--dir, 180deg), transparent, var(--tb-acc)); border-radius: 2px; }
+  .vp { top: 0; width: 1.5px; height: 140px; margin-left: -0.5px; animation: tb-fall linear infinite; }
+  .hp { --dir: 90deg; left: 0; height: 2px; width: 200px; margin-top: -0.5px; animation: tb-slide linear infinite; }
+  @keyframes tb-fall { from { transform: translateY(-200px); } to { transform: translateY(1400px); } }
+  @keyframes tb-slide { from { transform: translateX(-240px); } to { transform: translateX(1800px); } }
+
+  /* network: breathing nodes, traffic on some links */
+  .edge { stroke: var(--tb-ink); stroke-width: 1; opacity: 0.45; vector-effect: non-scaling-stroke; }
+  .edge--live { stroke-dasharray: 4 6; animation: tb-dash 1.6s linear infinite; opacity: 0.8; }
+  .node { fill: var(--tb-ink); transform-box: fill-box; transform-origin: center; animation: tb-breathe 3.2s var(--ease-in-out) infinite; }
+  .node--hot { fill: var(--tb-acc); animation-name: tb-hot; animation-duration: 2s; }
+  @keyframes tb-dash { to { stroke-dashoffset: -20; } }
+  @keyframes tb-breathe { 0%, 100% { transform: scale(0.8); } 50% { transform: scale(1.25); } }
+  @keyframes tb-hot { 0%, 100% { transform: scale(0.9); opacity: 0.6; } 50% { transform: scale(1.9); opacity: 1; } }
+
+  /* code: lines typing themselves */
+  .code { position: absolute; top: 14px; right: 16px; width: 200px; display: flex; flex-direction: column; gap: 10px; }
+  .code-row { display: flex; gap: 8px; animation: tb-type 6s steps(14, end) infinite; }
+  .code-row i { height: 6px; border-radius: 2px; background: var(--tb-ink); opacity: 0.55; }
+  .code-row i.hot { background: var(--tb-acc); opacity: 1; }
+  .caret { width: 7px; height: 12px; background: var(--tb-acc); animation: tb-blink 1s steps(2, start) infinite; }
+  @keyframes tb-type { 0% { clip-path: inset(0 100% 0 0); } 45%, 92% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 100% 0 0); } }
+  @keyframes tb-blink { to { visibility: hidden; } }
+
+  /* ledger: transactions scrolling by */
+  .ledger { position: absolute; inset: 0; }
+  .ledger-track { position: absolute; top: 0; right: 14px; display: flex; flex-direction: column; animation: tb-scroll 14s linear infinite; }
+  .ledger-row { display: flex; justify-content: flex-end; align-items: center; gap: 10px; height: 22px; }
+  .ledger-row i { height: 6px; border-radius: 2px; background: var(--tb-ink); opacity: 0.5; }
+  .ledger-row .pill { width: 26px; opacity: 0.25; }
+  .ledger-row .pill.hot { background: var(--tb-acc); opacity: 1; }
+  @keyframes tb-scroll { to { transform: translateY(-50%); } }
+
+  /* dots: a wave moving through infrastructure */
+  .dots { left: auto; right: 0; width: min(100%, 420px); height: auto; aspect-ratio: 16 / 9; }
+  .dots circle { fill: var(--tb-ink); transform-box: fill-box; transform-origin: center; animation: tb-wave 3s var(--ease-in-out) infinite; }
+  @keyframes tb-wave {
+    0%, 100% { transform: scale(0.5); opacity: 0.35; }
+    45% { transform: scale(1.7); opacity: 1; fill: var(--tb-acc); }
+    60% { fill: var(--tb-ink); }
+  }
+
+  /* wire: a page being assembled */
+  .wire { inset: 8px 12px auto auto; width: auto; height: min(calc(100% - 16px), 124px); aspect-ratio: 250 / 160; }
+  .w { fill: none; stroke: var(--tb-ink); stroke-width: 1.2; vector-effect: non-scaling-stroke; animation: tb-wire 4s var(--ease-in-out) infinite; animation-delay: calc(var(--w) * 0.22s); }
+  .wd { fill: var(--tb-ink); opacity: 0.6; }
+  .cursor { fill: var(--tb-acc); animation: tb-cursor 4s var(--ease-in-out) infinite; }
+  @keyframes tb-wire { 0%, 100% { opacity: 0.35; } 18% { opacity: 1; stroke: var(--tb-acc); } 40% { opacity: 0.6; stroke: var(--tb-ink); } }
+  @keyframes tb-cursor { 0%, 20% { transform: translate(0, 0); } 40%, 55% { transform: translate(62px, 0); } 75%, 90% { transform: translate(124px, 0); } 100% { transform: translate(0, 0); } }
+
+  /* pulse: a monitoring heartbeat */
+  .pulse { top: var(--tb-y); height: 80px; transform: translateY(-50%); inset-block-end: auto; }
+  .pulse path { fill: none; stroke-width: 1.6; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .pulse-base { stroke: var(--tb-ink); opacity: 0.4; }
+  .pulse-run { stroke: var(--tb-acc); stroke-dasharray: 0.16 0.84; animation: tb-beat 3.2s linear infinite; }
+  @keyframes tb-beat { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+  /* flow: speed chevrons */
+  .flow {
+    position: absolute; inset: 0;
+    background: var(--tb-ink);
+    --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='38' fill='none' stroke='%23000' stroke-width='1.6'%3E%3Cpath d='M26 8 16 19l10 11'/%3E%3C/svg%3E");
+    -webkit-mask: var(--chev) 0 0 / 44px 38px repeat;
+    mask: var(--chev) 0 0 / 44px 38px repeat;
+    animation: tb-flow 1.8s linear infinite;
+  }
+  @keyframes tb-flow { to { -webkit-mask-position: -44px 0; mask-position: -44px 0; } }
+</style>

@@ -1,5 +1,6 @@
 ---
-import { Briefcase, MessageSquare, Wrench } from 'lucide-astro'
+import { Briefcase, MessageSquare, Wrench, Hospital, Truck, CreditCard, Zap } from 'lucide-astro'
+import TechBg from "@/components/TechBg.astro"
 
 const REASONS = [
   {
@@ -18,31 +19,53 @@ const REASONS = [
     text: 'Código limpio, probado y documentado, para que tu equipo siga sin depender de mí.',
   },
 ]
+
+const JOURNEY = [
+  { Icon: Hospital, title: 'Clínica', sub: 'sistema completo' },
+  { Icon: Truck, title: 'Multiplica', sub: 'delivery · pagos' },
+  { Icon: CreditCard, title: 'Culqi', sub: 'pagos · Yape' },
+  { Icon: Zap, title: 'Rappi', sub: 'órdenes · facturación' },
+]
 ---
 
 <section class="sec sec--soft" id="about">
-  <div class="ring ring--1" aria-hidden="true"></div>
-  <div class="ring ring--2" aria-hidden="true"></div>
+  <TechBg kind="flow" tone="soft" fade="tr" strength={0.22} />
 
   <div class="container about">
-    <div class="story">
-      <p class="eyebrow">03 / Sobre mí</p>
-      <h2 class="sec-title">Del software de una clínica a las órdenes de Rappi.</h2>
-      <p>
+    <div class="story" data-io>
+      <p class="eyebrow rv">03 / Sobre mí</p>
+      <h2 class="sec-title rv" style="--i:1">Del software de una clínica a las órdenes de Rappi.</h2>
+      <p class="rv" style="--i:2">
         Soy ingeniero informático y de Cajamarca. Empecé construyendo el sistema completo de una clínica: atención,
         facturación, pagos y reservas. De ahí pasé a plataformas de pagos y delivery, y hoy trabajo en procesos críticos
         de órdenes y facturación electrónica.
       </p>
-      <p>
+      <p class="rv" style="--i:3">
         Fuera del trabajo construyo mis propios productos, como ylacarta y PDM Monitor. Por eso hablo tanto de código
         como de negocio: sé lo que cuesta que un producto tenga que vender.
       </p>
+
+      <div class="journey">
+        <p class="label rv" style="--i:4">Mi recorrido</p>
+        <ol class="stops">
+          {JOURNEY.map(({ Icon, title, sub }, i) => (
+            <li class:list={['stop', i === JOURNEY.length - 1 && 'stop--now']} style={`--k:${i}`}>
+              <div class="stop-rail">
+                <span class="stop-dot"><Icon size={18} aria-hidden="true" /></span>
+                {i < JOURNEY.length - 1 && <span class="stop-line" aria-hidden="true"></span>}
+              </div>
+              <strong>{title}</strong>
+              <span class="stop-sub">{sub}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
     </div>
 
-    <div class="reasons">
-      <p class="reasons-label">Por qué trabajar conmigo</p>
-      {REASONS.map(({ Icon, title, text }) => (
-        <article class="reason">
+    <div class="reasons" data-io>
+      <p class="label rv">Por qué trabajar conmigo</p>
+      {REASONS.map(({ Icon, title, text }, i) => (
+        <article class="reason rv lift" style={`--i:${i + 1}`}>
           <span class="icon-box icon-box--acc"><Icon size={22} aria-hidden="true" /></span>
           <div>
             <h3>{title}</h3>
@@ -55,23 +78,43 @@ const REASONS = [
 </section>
 
 <style>
-  .ring {
-    position: absolute;
-    border-radius: 50%;
-    border: 2px solid rgba(255, 75, 31, 0.25);
-    pointer-events: none;
-  }
-  .ring--1 { width: 520px; height: 520px; right: -60px; top: -220px; }
-  .ring--2 { width: 360px; height: 360px; right: 20px; top: -140px; }
-
   .about { position: relative; display: grid; grid-template-columns: 1fr 1.15fr; gap: clamp(2rem, 6vw, 5rem); align-items: start; }
   .story { display: flex; flex-direction: column; gap: 1.375rem; }
   .story .sec-title { font-size: clamp(2.25rem, 4.4vw, 3.25rem); margin-bottom: 0.5rem; }
-  .story p:not(.eyebrow) { font-size: 1.0625rem; line-height: 1.6; max-width: 560px; }
+  .story > p:not(.eyebrow) { font-size: 1.0625rem; line-height: 1.6; max-width: 560px; }
   .story .eyebrow { margin-bottom: 0; }
+  .label { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+  /* ── Career journey ─────────────────────────────────────── */
+  .journey { display: flex; flex-direction: column; gap: 1rem; margin-top: 0.875rem; max-width: 560px; }
+  .stops { display: grid; grid-template-columns: repeat(4, 1fr); }
+  .stop { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
+  .stop-rail { display: flex; align-items: center; margin-bottom: 0.4rem; }
+  .stop-dot {
+    flex-shrink: 0; width: 38px; height: 38px; border-radius: 50%;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--white); border: 1.5px solid #FFB8A3; color: var(--acc);
+  }
+  .stop--now .stop-dot { background: var(--acc); border-color: var(--acc); color: #fff; }
+  .stop-line { flex: 1; height: 2px; background: rgba(255, 75, 31, 0.4); transform-origin: left; }
+  .stop strong { font-family: var(--font-display); font-weight: 700; font-size: 1.0625rem; letter-spacing: -0.01em; }
+  .stop-sub { font-family: var(--font-mono); font-size: 0.6875rem; color: var(--muted); padding-right: 0.5rem; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    /* The line is traced left to right; each stop appears as the line reaches it. */
+    :global(html.anim) .stop-dot, :global(html.anim) .stop strong, :global(html.anim) .stop-sub {
+      opacity: 0; transform: scale(0.9);
+      transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out);
+      transition-delay: calc(var(--k) * 0.32s + 0.35s);
+    }
+    :global(html.anim) .stop-line { transform: scaleX(0); transition: transform 0.32s linear; transition-delay: calc(var(--k) * 0.32s + 0.5s); }
+    :global(html.anim) .is-in .stop-dot, :global(html.anim) .is-in .stop strong, :global(html.anim) .is-in .stop-sub { opacity: 1; transform: none; }
+    :global(html.anim) .is-in .stop-line { transform: scaleX(1); }
+    .stop--now .stop-dot { animation: now 2.4s var(--ease-out) infinite; }
+  }
+  @keyframes now { 0% { box-shadow: 0 0 0 0 rgba(255, 75, 31, 0.45); } 70%, 100% { box-shadow: 0 0 0 12px rgba(255, 75, 31, 0); } }
 
   .reasons { display: flex; flex-direction: column; gap: 1rem; }
-  .reasons-label { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; }
   .reason {
     display: flex;
     align-items: center;
@@ -83,8 +126,13 @@ const REASONS = [
   }
   .reason h3 { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.25rem; }
   .reason p { font-size: 0.9375rem; line-height: 1.5; }
+  @media (hover: hover) { .reason:hover { box-shadow: 0 14px 30px rgba(255, 75, 31, 0.12); } }
 
   @media (max-width: 900px) {
     .about { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 480px) {
+    .stops { grid-template-columns: repeat(2, 1fr); row-gap: 1.25rem; }
+    .stop:nth-child(2) .stop-line { display: none; }
   }
 </style>

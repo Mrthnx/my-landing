@@ -3,17 +3,27 @@ const CLIENTS = ['Rappi', 'Culqi', 'FEMSA', 'Metrorrey', 'Vibia', 'Nexxdi', 'Mul
 ---
 
 <section class="clients" aria-label="Empresas con las que he trabajado">
-  <div class="container clients-inner">
+  <div class="clients-inner">
     <p class="clients-label">He trabajado con</p>
-    <ul class="clients-list">
-      {CLIENTS.map((name) => <li>{name}</li>)}
-    </ul>
+    <div class="marquee" data-loop>
+      <div class="track">
+        <ul class="clients-list">
+          {CLIENTS.map((name) => <li>{name}</li>)}
+        </ul>
+        <ul class="clients-list" aria-hidden="true">
+          {CLIENTS.map((name) => <li>{name}</li>)}
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
 <style>
-  .clients { background: var(--white); border-block: 1px solid var(--line); }
-  .clients-inner { display: flex; align-items: center; gap: 3rem; padding-block: 1.75rem; }
+  .clients { background: var(--white); border-block: 1px solid var(--line); overflow: hidden; }
+  .clients-inner {
+    max-width: 1440px; margin: 0 auto; padding-left: var(--pad-x);
+    display: flex; align-items: center; gap: 2.5rem; padding-block: 1.875rem;
+  }
   .clients-label {
     flex-shrink: 0;
     font-family: var(--font-mono);
@@ -22,18 +32,40 @@ const CLIENTS = ['Rappi', 'Culqi', 'FEMSA', 'Metrorrey', 'Vibia', 'Nexxdi', 'Mul
     text-transform: uppercase;
     color: var(--muted);
   }
-  .clients-list { display: flex; flex-wrap: wrap; gap: 0.75rem 3rem; }
+
+  .marquee {
+    flex: 1; min-width: 0; overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 82%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 82%, transparent);
+  }
+  .track { display: flex; width: max-content; animation: marquee 40s linear infinite; }
+  .clients-list { display: flex; align-items: center; flex-shrink: 0; }
   .clients-list li {
+    display: inline-flex; align-items: center;
     font-family: var(--font-display);
     font-size: 1.5rem;
     font-weight: 700;
     letter-spacing: -0.02em;
     color: #9AA1AC;
+    white-space: nowrap;
+    transition: color 0.18s var(--ease-out);
   }
+  .clients-list li::after { content: ''; width: 6px; height: 6px; margin-inline: 2.25rem; border-radius: 50%; background: var(--acc); }
+  @keyframes marquee { to { transform: translateX(-50%); } }
 
+  @media (hover: hover) {
+    .marquee:hover .track { animation-play-state: paused; }
+    .clients-list li:hover { color: var(--ink); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .track { flex-wrap: wrap; width: auto; }
+    .clients-list[aria-hidden] { display: none; }
+    .clients-list { flex-wrap: wrap; row-gap: 0.5rem; }
+  }
   @media (max-width: 700px) {
-    .clients-inner { flex-direction: column; align-items: flex-start; gap: 1rem; }
-    .clients-list { gap: 0.5rem 1.75rem; }
+    .clients-inner { flex-direction: column; align-items: flex-start; gap: 1rem; padding-right: 0; }
+    .marquee { width: 100%; }
     .clients-list li { font-size: 1.25rem; }
+    .clients-list li::after { margin-inline: 1.5rem; }
   }
 </style>

@@ -1,5 +1,6 @@
 ---
 import { Boxes, Server, CreditCard, Cloud, LayoutTemplate, Globe } from 'lucide-astro'
+import TechBg from "@/components/TechBg.astro"
 
 const SERVICES = [
   {
@@ -9,30 +10,35 @@ const SERVICES = [
     tags: ['Microservicios', 'Kafka', 'DDD'],
     tone: 'ink',
     wide: true,
+    bg: 'network',
   },
   {
     Icon: Server,
     title: 'Backend rápido y confiable',
     description: 'El motor invisible de tu app o plataforma: rápido, seguro y listo para miles de usuarios a la vez.',
     tags: ['Node.js', 'Go', 'NestJS'],
+    bg: 'code',
   },
   {
     Icon: CreditCard,
     title: 'Pagos, cobros y facturación',
     description: 'Conecto tu negocio con pasarelas de pago, Yape y facturación electrónica, cuidando que ningún cobro se pierda o se duplique.',
     tags: ['Fintech', 'Facturación', 'Cobros'],
+    bg: 'ledger',
   },
   {
     Icon: Cloud,
     title: 'Nube y puesta en producción',
     description: 'Publico tu sistema en AWS y lo dejo monitoreado para enterarte de un problema antes que tus clientes.',
     tags: ['AWS', 'Docker', 'CI/CD'],
+    bg: 'dots',
   },
   {
     Icon: LayoutTemplate,
     title: 'Landing pages & sitios web',
     description: 'Landing pages de alta conversión y sitios corporativos: rápidos, responsive y optimizados para SEO.',
     tags: ['Landing', 'SEO', 'Responsive'],
+    bg: 'wire',
   },
   {
     Icon: Globe,
@@ -41,37 +47,48 @@ const SERVICES = [
     tags: ['Angular', 'Astro', 'Dashboards'],
     tone: 'acc',
     wide: true,
+    bg: 'pulse',
   },
-]
+] as const
 ---
 
 <section class="sec sec--white" id="services">
   <div class="container">
-    <header class="sec-head">
-      <div>
+    <header class="sec-head" data-io>
+      <div class="rv">
         <p class="eyebrow">02 / Servicios</p>
         <h2 class="sec-title">Qué puedo resolver por ti</h2>
       </div>
-      <p class="sec-lead">
+      <p class="sec-lead rv" style="--i:1">
         Trabajo con equipos y empresas que necesitan un sistema serio y una web a medida: plataformas críticas,
         integraciones complejas y landing pages que convierten.
       </p>
     </header>
 
-    <div class="bento">
-      {SERVICES.map(({ Icon, title, description, tags, tone, wide }, i) => (
-        <article class:list={['card', tone && `card--${tone}`, wide && 'card--wide']}>
-          <div class="card-top">
-            <span class="icon-box"><Icon size={22} aria-hidden="true" /></span>
-            <span class="num">{String(i + 1).padStart(2, '0')}</span>
-          </div>
-          <h3>{title}</h3>
-          <p>{description}</p>
-          <ul class="tags">
-            {tags.map((t) => <li class:list={['tag', tone && 'tag--dark']}>{t}</li>)}
-          </ul>
-        </article>
-      ))}
+    <div class="bento" data-io>
+      {SERVICES.map((s, i) => {
+        const tone = 'tone' in s ? s.tone : undefined
+        const wide = 'wide' in s && s.wide
+        return (
+          <article class:list={['card rv lift', tone && `card--${tone}`, wide && 'card--wide']} style={`--i:${i}`}>
+            {wide && (
+              <TechBg kind={s.bg} tone={tone === 'acc' ? 'acc' : 'dark'} fade="right" strength={tone === 'acc' ? 0.75 : 0.6} y="80%" />
+            )}
+            <div class="card-top">
+              <span class="icon-box"><s.Icon size={22} aria-hidden="true" /></span>
+              <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            </div>
+            {!wide && (
+              <div class="band"><TechBg kind={s.bg} tone="light" fade="none" strength={0.6} /></div>
+            )}
+            <h3>{s.title}</h3>
+            <p>{s.description}</p>
+            <ul class="tags">
+              {s.tags.map((t) => <li class:list={['tag', tone && 'tag--dark']}>{t}</li>)}
+            </ul>
+          </article>
+        )
+      })}
     </div>
   </div>
 </section>
@@ -82,21 +99,28 @@ const SERVICES = [
   .card--wide { grid-column: span 6; }
 
   .card {
+    position: relative;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    min-height: 330px;
+    min-height: 440px;
     padding: 2rem;
     border-radius: 1.25rem;
     background: var(--white);
     border: 1px solid var(--line);
   }
+  .card-top, .band, .card h3, .card p, .tags { position: relative; }
   .card-top { display: flex; align-items: center; justify-content: space-between; }
   .num { font-family: var(--font-mono); font-size: 0.8125rem; color: #9AA1AC; }
+  .band { height: 104px; border-radius: 0.875rem; background: var(--bg); border: 1px solid #E3E6EB; overflow: hidden; }
   h3 { font-size: 1.375rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
-  .card--wide h3 { font-size: clamp(1.5rem, 2.4vw, 1.875rem); }
   p { font-size: 0.9375rem; line-height: 1.55; }
   .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: auto; }
+
+  .card--wide h3 { font-size: clamp(1.75rem, 2.8vw, 2.375rem); letter-spacing: -0.03em; line-height: 1.12; max-width: 330px; }
+  .card--wide p { font-size: 1rem; max-width: 310px; }
+  .card--wide .tags { margin-top: 0.25rem; }
 
   .card--ink { background: var(--ink); border-color: var(--ink); }
   .card--ink h3 { color: #fff; }
@@ -110,11 +134,18 @@ const SERVICES = [
   .card--acc .num { color: rgba(255, 255, 255, 0.85); }
   .card--acc .tag--dark { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.4); color: #fff; }
 
+  @media (hover: hover) {
+    .card:hover { box-shadow: 0 18px 40px rgba(13, 17, 23, 0.1); }
+    .card:hover :global(.techbg) { opacity: calc(var(--tb-strength) + 0.25); }
+  }
+  .card :global(.techbg) { transition: opacity 0.18s var(--ease-out); }
+
   @media (max-width: 1000px) {
     .card { grid-column: span 6; }
-    .card--wide { grid-column: span 12; }
+    .card--wide { grid-column: span 12; min-height: 360px; }
   }
   @media (max-width: 640px) {
     .card, .card--wide { grid-column: span 12; min-height: 0; }
+    .card--wide { padding-bottom: 5rem; }
   }
 </style>

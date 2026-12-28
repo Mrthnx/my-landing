@@ -32,31 +32,31 @@ const wave = Array.from({ length: 61 }, (_, i) => {
 
 <section class="sec sec--bg" id="projects">
   <div class="container">
-    <header class="sec-head">
-      <div>
+    <header class="sec-head" data-io>
+      <div class="rv">
         <p class="eyebrow">05 / Proyectos propios</p>
         <h2 class="sec-title">Productos que diseñé y construí de punta a punta</h2>
       </div>
-      <p class="sec-lead">
+      <p class="sec-lead rv" style="--i:1">
         No solo trabajo en equipos grandes: también lanzo mis propios productos. Eso significa que entiendo el negocio
         detrás del código.
       </p>
     </header>
 
-    <article class="featured">
+    <article class="featured" data-io data-loop>
       <div class="featured-copy">
-        <span class="badge">Producto propio · SaaS</span>
-        <h3>ylacarta</h3>
-        <p class="featured-lead">
+        <span class="badge rv">Producto propio · SaaS</span>
+        <h3 class="rv" style="--i:1">ylacarta</h3>
+        <p class="featured-lead rv" style="--i:2">
           Carta digital gratis para restaurantes del Perú. Hazla con una plantilla o sube tu PDF, compártela con un link y
           recibe pedidos por WhatsApp sin comisiones.
         </p>
         <ul class="features">
-          {FEATURES.map((f) => (
-            <li><Check size={18} aria-hidden="true" />{f}</li>
+          {FEATURES.map((f, i) => (
+            <li class="rv" style={`--i:${i + 3}`}><Check size={18} aria-hidden="true" />{f}</li>
           ))}
         </ul>
-        <a class="btn btn--ink" href="https://ylacarta.com" target="_blank" rel="noopener noreferrer">
+        <a class="btn btn--ink rv" style="--i:6" href="https://ylacarta.com" target="_blank" rel="noopener noreferrer">
           Visitar ylacarta.com <ArrowUpRight size={16} aria-hidden="true" />
         </a>
       </div>
@@ -70,8 +70,8 @@ const wave = Array.from({ length: 61 }, (_, i) => {
             <div class="tabs">
               <span class="tab tab--on">Entradas</span><span class="tab">Fondos</span><span class="tab">Bebidas</span>
             </div>
-            {DISHES.map((d) => (
-              <div class="dish">
+            {DISHES.map((d, i) => (
+              <div class="dish rv" style={`--i:${i + 2}`}>
                 <div class="dish-row"><strong>{d.name}</strong><span class="price">{d.price}</span></div>
                 <span class="dish-desc">{d.desc}</span>
               </div>
@@ -82,13 +82,14 @@ const wave = Array.from({ length: 61 }, (_, i) => {
       </div>
     </article>
 
-    <div class="pair">
-      <article class="project">
+    <div class="pair" data-io data-loop>
+      <article class="project rv lift">
         <div class="visual visual--wave" aria-hidden="true">
           <span class="live"><i></i>vibración · mm/s</span>
           <svg viewBox={`0 0 ${W} ${Hh}`} preserveAspectRatio="none">
             <line x1="0" y1={Hh / 2} x2={W} y2={Hh / 2} stroke="var(--line)" stroke-dasharray="4 4" />
-            <path d={wave} fill="none" stroke="var(--acc)" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+            <path class="wave" d={wave} pathLength="1" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+            <line class="scan" x1="0" y1="0" x2="0" y2={Hh} stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke" />
           </svg>
         </div>
         <div class="body">
@@ -100,10 +101,10 @@ const wave = Array.from({ length: 61 }, (_, i) => {
         </div>
       </article>
 
-      <article class="project">
+      <article class="project rv lift" style="--i:1">
         <div class="visual visual--modules" aria-hidden="true">
           {MODULES.map((m, i) => (
-            <span class="module"><i class:list={[i % 2 ? 'dot--ink' : 'dot--acc']}></i>{m}</span>
+            <span class="module" style={`--k:${i}`}><i class:list={[i % 2 ? 'dot--ink' : 'dot--acc']}></i>{m}</span>
           ))}
         </div>
         <div class="body">
@@ -181,6 +182,28 @@ const wave = Array.from({ length: 61 }, (_, i) => {
   .dish-row { display: flex; justify-content: space-between; gap: 0.5rem; font-size: 0.875rem; }
   .price { font-weight: 700; color: var(--acc); font-size: 0.875rem; }
   .dish-desc { font-size: 0.75rem; color: var(--muted); }
+  .order { animation: order 3.6s var(--ease-out) infinite; }
+  .glow { animation: breathe 6s var(--ease-in-out) infinite alternate; }
+  .phone { animation: float 7s var(--ease-in-out) infinite alternate; }
+  @keyframes order { 0% { box-shadow: 0 0 0 0 rgba(31, 168, 85, 0.5); } 60%, 100% { box-shadow: 0 0 0 12px rgba(31, 168, 85, 0); } }
+  @keyframes breathe { to { transform: translate(-50%, -50%) scale(1.18); opacity: 0.7; } }
+  @keyframes float { to { transform: translateY(-10px); } }
+
+  /* PDM Monitor: the signal is traced, then a reading line keeps scanning it */
+  .wave { stroke-dasharray: 1; animation: trace 7s var(--ease-out) infinite; }
+  .scan { opacity: 0.35; animation: scan 7s linear infinite; }
+  .live i { animation: blink 1.4s steps(2, start) infinite; }
+  @keyframes trace { 0% { stroke-dashoffset: 1; } 40%, 100% { stroke-dashoffset: 0; } }
+  @keyframes scan { from { transform: translateX(0); } to { transform: translateX(540px); } }
+  @keyframes blink { to { opacity: 0.25; } }
+
+  /* Clinic: modules come online one by one */
+  .module { animation: online 5.4s var(--ease-out) infinite; animation-delay: calc(var(--k) * 0.45s); }
+  .module i { animation: led 5.4s var(--ease-out) infinite; animation-delay: calc(var(--k) * 0.45s); }
+  @keyframes online { 0%, 14%, 100% { border-color: var(--line); } 6% { border-color: var(--acc); } }
+  @keyframes led { 0%, 14%, 100% { transform: none; } 6% { transform: scale(1.9); } }
+  @media (hover: hover) { .project:hover { box-shadow: 0 18px 40px rgba(13, 17, 23, 0.1); } }
+
   .order { margin-top: 0.25rem; padding: 0.8rem; border-radius: 0.85rem; background: var(--green); color: #fff; text-align: center; font-size: 0.8125rem; font-weight: 700; }
 
   /* ── Secondary projects ─────────────────────────────────── */

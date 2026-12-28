@@ -1,89 +1,202 @@
 ---
-import { TriangleAlert, CreditCard, Rocket, Layers } from 'lucide-astro'
+import { ArrowRight, Check } from 'lucide-astro'
 
 const PROBLEMS = [
   {
-    Icon: TriangleAlert,
     title: 'Tu sistema se cae o va lento',
     text: 'Lo diagnostico y lo dejo estable y rápido, con monitoreo para enterarme antes que tus clientes.',
-    tone: 'acc',
+    viz: 'latency',
   },
   {
-    Icon: CreditCard,
     title: 'Necesitas cobrar o facturar online',
     text: 'Conecto pasarelas de pago, Yape y facturación electrónica sin cobros duplicados ni perdidos.',
-    tone: 'white',
+    viz: 'pay',
   },
   {
-    Icon: Rocket,
     title: 'Quieres lanzar un producto o web',
     text: 'Lo diseño y lo construyo de punta a punta: desde la idea hasta que está en producción.',
-    tone: 'white',
+    viz: 'stages',
   },
   {
-    Icon: Layers,
     title: 'Tu sistema creció y es un desorden',
     text: 'Lo reorganizo para que soporte más usuarios y se pueda seguir mejorando.',
-    tone: 'ink',
+    viz: 'tidy',
+    dark: true,
   },
+]
+
+const STAGES = ['idea', 'diseño', 'código', 'live']
+// Where each block starts (messy) before settling into the grid.
+const MESSY = [
+  { x: -118, y: 2, r: -12 }, { x: -116, y: 6, r: 18 }, { x: -154, y: 30, r: -25 },
+  { x: -86, y: -28, r: 30 }, { x: -98, y: 2, r: -8 }, { x: -146, y: -34, r: 8 },
 ]
 ---
 
 <section class="sec sec--bg" id="simple">
   <div class="container">
-    <header class="sec-head">
-      <div>
+    <header class="sec-head" data-io>
+      <div class="rv">
         <p class="eyebrow">01 / En simple</p>
         <h2 class="sec-title">¿Qué hago exactamente?</h2>
       </div>
-      <p class="sec-lead">
+      <p class="sec-lead rv" style="--i:1">
         Traducido a lenguaje de negocio: ayudo a empresas y emprendedores a que su software funcione, escale y genere
         ingresos. Estos son los problemas que resuelvo.
       </p>
     </header>
 
-    <div class="grid">
-      {PROBLEMS.map(({ Icon, title, text, tone }) => (
-        <article class={`card card--${tone}`}>
-          <span class="icon-box"><Icon size={22} aria-hidden="true" /></span>
-          <div>
-            <h3>{title}</h3>
-            <p>{text}</p>
+    <ol class="rows">
+      {PROBLEMS.map(({ title, text, viz, dark }, i) => (
+        <li class:list={['row', dark && 'row--dark']} data-io data-loop>
+          <span class="num rv" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="rv" style="--i:1">{title}</h3>
+          <span class="arrow rv" style="--i:2" aria-hidden="true"><ArrowRight size={20} /></span>
+          <p class="rv" style="--i:3">{text}</p>
+
+          <div class:list={['viz rv', `viz--${viz}`]} style="--i:4" aria-hidden="true">
+            {viz === 'latency' && (
+              <>
+                <span class="viz-label">latencia</span>
+                <svg viewBox="0 0 192 40" preserveAspectRatio="none">
+                  <path pathLength="1" d="M0 14 L14 2 L28 20 L42 0 L56 16 L70 4 L88 24 L110 32 L140 35 L192 36" />
+                </svg>
+                <i class="now"></i>
+              </>
+            )}
+            {viz === 'pay' && (
+              <>
+                <div class="pay-row">
+                  <span class="check"><Check size={16} /></span>
+                  <div>
+                    <strong>S/ 120.00</strong>
+                    <span>cobro confirmado · 1 vez</span>
+                  </div>
+                </div>
+                <span class="bar"><i></i></span>
+              </>
+            )}
+            {viz === 'stages' && (
+              <>
+                <span class="viz-label">idea → producción</span>
+                <div class="stages">
+                  {STAGES.map((s, k) => (
+                    <span class="stage" style={`--k:${k}`}><i></i>{s}</span>
+                  ))}
+                </div>
+              </>
+            )}
+            {viz === 'tidy' && (
+              <>
+                <ArrowRight size={20} class="tidy-arrow" />
+                <div class="blocks">
+                  {MESSY.map((m, k) => (
+                    <i style={`--x:${m.x}px;--y:${m.y}px;--r:${m.r}deg;--k:${k}`}></i>
+                  ))}
+                </div>
+              </>
+            )}
           </div>
-        </article>
+        </li>
       ))}
-    </div>
+    </ol>
   </div>
 </section>
 
 <style>
-  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
-
-  .card {
-    display: flex;
+  .row {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 380px) 44px minmax(0, 1fr) 220px;
     align-items: center;
-    gap: 1.25rem;
-    min-height: 168px;
-    padding: 1.75rem;
-    border-radius: 1.25rem;
-    background: var(--white);
-    border: 1px solid var(--line);
+    gap: 2.25rem;
+    padding: 1.875rem 0;
+    border-top: 1px solid #D0D4DB;
   }
-  .card h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.35rem; }
-  .card p { font-size: 0.9375rem; line-height: 1.5; max-width: 460px; }
+  .row--dark { padding-inline: 2rem; border-top: 0; border-radius: 1.25rem; background: var(--ink); }
 
-  .card--acc { background: var(--acc); border-color: var(--acc); }
-  .card--acc h3 { color: #fff; }
-  .card--acc p { color: rgba(255, 255, 255, 0.92); }
-  .card--acc .icon-box { background: #fff; color: var(--acc); }
+  .num { font-family: var(--font-mono); font-size: 0.8125rem; color: var(--acc); }
+  h3 { font-size: clamp(1.375rem, 2.2vw, 1.75rem); font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; }
+  p { font-size: 1rem; line-height: 1.55; }
+  .row--dark h3 { color: #fff; }
+  .row--dark p { color: rgba(255, 255, 255, 0.72); }
 
-  .card--ink { background: var(--ink); border-color: var(--ink); }
-  .card--ink h3 { color: #fff; }
-  .card--ink p { color: rgba(255, 255, 255, 0.7); }
-  .card--ink .icon-box { background: var(--acc); }
+  .arrow {
+    width: 44px; height: 44px; border-radius: 50%; background: var(--acc); color: #fff;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .arrow :global(svg) { animation: nudge 2.4s var(--ease-in-out) infinite; }
+  @keyframes nudge { 0%, 60%, 100% { transform: none; } 30% { transform: translateX(4px); } }
 
-  @media (max-width: 800px) {
-    .grid { grid-template-columns: 1fr; }
-    .card { min-height: 0; }
+  /* ── Mini charts ────────────────────────────────────────── */
+  .viz {
+    position: relative; width: 220px; height: 80px; overflow: hidden;
+    border-radius: 0.875rem; background: var(--white); border: 1px solid var(--line);
+  }
+  .row--dark .viz { background: rgba(255, 255, 255, 0.07); border-color: rgba(255, 255, 255, 0.15); }
+  .viz-label { position: absolute; top: 9px; left: 14px; font-family: var(--font-mono); font-size: 0.625rem; color: #9AA1AC; }
+
+  /* latency: the line redraws itself, spikes first, then flat */
+  .viz--latency svg { position: absolute; left: 14px; top: 28px; width: 186px; height: 40px; overflow: visible; }
+  .viz--latency path {
+    fill: none; stroke: var(--acc); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round;
+    vector-effect: non-scaling-stroke; stroke-dasharray: 1; animation: draw 5s var(--ease-out) infinite;
+  }
+  .now { position: absolute; left: 195px; top: 59px; width: 10px; height: 10px; border-radius: 50%; background: var(--acc); animation: now 5s var(--ease-out) infinite; }
+  @keyframes draw { 0% { stroke-dashoffset: 1; } 45%, 100% { stroke-dashoffset: 0; } }
+  @keyframes now {
+    0%, 40% { transform: scale(0); box-shadow: 0 0 0 0 rgba(255, 75, 31, 0.5); }
+    50% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 75, 31, 0.5); }
+    80%, 100% { transform: scale(1); box-shadow: 0 0 0 9px rgba(255, 75, 31, 0); }
+  }
+
+  /* pay: the charge goes through once and is confirmed */
+  .pay-row { position: absolute; left: 14px; top: 13px; display: flex; align-items: center; gap: 0.625rem; }
+  .pay-row strong { display: block; font-family: var(--font-display); font-size: 1rem; line-height: 1.2; }
+  .pay-row span:not(.check) { font-family: var(--font-mono); font-size: 0.625rem; color: var(--muted); }
+  .check {
+    width: 30px; height: 30px; border-radius: 50%; background: #22C55E; color: #fff;
+    display: inline-flex; align-items: center; justify-content: center; animation: check 4.5s var(--ease-out) infinite;
+  }
+  .bar { position: absolute; left: 14px; right: 14px; bottom: 13px; height: 6px; border-radius: 3px; background: #EEF0F3; overflow: hidden; }
+  .bar i { display: block; height: 100%; border-radius: 3px; background: #22C55E; transform-origin: left; animation: fill 4.5s var(--ease-out) infinite; }
+  @keyframes fill { 0% { transform: scaleX(0); } 40%, 100% { transform: scaleX(1); } }
+  @keyframes check { 0%, 34% { transform: scale(0.6); opacity: 0.25; } 44%, 100% { transform: scale(1); opacity: 1; } }
+
+  /* stages: idea → live, one stage at a time */
+  .stages { position: absolute; left: 14px; right: 14px; top: 34px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .stage { display: flex; flex-direction: column; gap: 7px; font-family: var(--font-mono); font-size: 0.625rem; color: var(--muted); }
+  .stage i { height: 8px; border-radius: 4px; background: var(--acc-line); overflow: hidden; position: relative; }
+  .stage i::after {
+    content: ''; position: absolute; inset: 0; border-radius: 4px; background: var(--acc);
+    transform-origin: left; animation: stage 5s linear infinite; animation-delay: calc(var(--k) * 0.7s);
+  }
+  .stage:last-child { color: var(--acc); }
+  @keyframes stage { 0% { transform: scaleX(0); } 14%, 78% { transform: scaleX(1); } 86%, 100% { transform: scaleX(0); } }
+
+  /* tidy: scattered blocks settle into an ordered grid */
+  .blocks { position: absolute; right: 22px; top: 21px; display: grid; grid-template-columns: repeat(3, 16px); gap: 6px; }
+  .blocks i {
+    width: 16px; height: 16px; border-radius: 4px; background: rgba(255, 255, 255, 0.85);
+    animation: tidy 5.5s var(--ease-in-out) infinite; animation-delay: calc(var(--k) * 0.08s);
+  }
+  .blocks i:first-child { background: var(--acc); }
+  .viz--tidy :global(.tidy-arrow) { position: absolute; left: 98px; top: 30px; color: var(--acc); }
+  @keyframes tidy {
+    0%, 12% { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0.45; }
+    42%, 82% { transform: none; opacity: 1; }
+    100% { transform: translate(var(--x), var(--y)) rotate(var(--r)); opacity: 0.45; }
+  }
+
+  @media (max-width: 1100px) {
+    .row { grid-template-columns: 36px minmax(0, 1fr) 220px; gap: 0.75rem 1.5rem; }
+    .arrow { display: none; }
+    .row p { grid-column: 2; grid-row: 2; }
+    .viz { grid-column: 3; grid-row: 1 / span 2; }
+  }
+  @media (max-width: 640px) {
+    .row { grid-template-columns: 1fr; gap: 0.625rem; }
+    .row p, .viz { grid-column: 1; grid-row: auto; }
+    .viz { margin-top: 0.5rem; }
+    .row--dark { padding-inline: 1.25rem; }
   }
 </style>
